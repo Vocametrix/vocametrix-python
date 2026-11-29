@@ -50,11 +50,16 @@ class AsyncAvqiNamespace:
         connected_speech: AudioInput,
         version: str = "v03.01",
         email: Optional[str] = None,
+        sample_rate: Optional[int] = None,
     ) -> AvqiResult:
         effective_email = email if email is not None else self._default_email
         sv_id = await upload_assign_file_id_async(self._c, self._base, sustained_vowel, effective_email)
         cs_id = await upload_assign_file_id_async(self._c, self._base, connected_speech, effective_email)
         params: Dict[str, str] = {"svFileId": sv_id, "csFileId": cs_id, "version": version}
+        # 11025: score on 11,025 Hz copies, the sampling rate of the French validation study
+        # (Pommée et al. 2020); use it with the French cut-off 2.33.
+        if sample_rate is not None:
+            params["sampleRate"] = str(sample_rate)
         resp = await request_with_retry_async(self._c, "GET", f"{self._base}/api/calculate-avqi", params=params)
         return resp.json()
 

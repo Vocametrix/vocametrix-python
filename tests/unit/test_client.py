@@ -58,6 +58,21 @@ def test_avqi_calculate_sends_correct_requests(tmp_path, client):
 
 
 @respx.mock
+def test_avqi_sends_sample_rate_only_when_asked(tmp_path, client):
+    # The French cut-off (2.33) was validated on 11,025 Hz recordings.
+    wav = tmp_path / "test.wav"
+    wav.write_bytes(b"RIFF" + b"\x00" * 40)
+    respx.post(f"{BASE}/api/assignFileId").mock(return_value=httpx.Response(200, json={"fileId": "file-abc"}))
+    route = respx.get(f"{BASE}/api/calculate-avqi").mock(return_value=httpx.Response(200, json={"AVQI": 1.8}))
+
+    client.avqi.calculate(sustained_vowel=str(wav), connected_speech=str(wav))
+    assert "sampleRate" not in route.calls.last.request.url.params
+
+    client.avqi.calculate(sustained_vowel=str(wav), connected_speech=str(wav), sample_rate=11025)
+    assert route.calls.last.request.url.params["sampleRate"] == "11025"
+
+
+@respx.mock
 def test_avqi_with_connected_speech_sends_two_uploads(tmp_path, client):
     sv = tmp_path / "sv.wav"
     cs = tmp_path / "cs.wav"
