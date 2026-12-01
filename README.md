@@ -88,9 +88,10 @@ result = client.pronunciation.assess(
     reference_text="Hello, my name is Alex.",
     locale="en-US",
 )
-print(result["accuracyScore"], result["fluencyScore"])
-for word in result.get("words", []):
-    print(word["word"], word["accuracyScore"])
+best = result["NBest"][0]
+print(best["AccuracyScore"], best["FluencyScore"], best["PronScore"])
+for word in best["Words"]:
+    print(word["Word"], word["AccuracyScore"], word["ErrorType"])
 ```
 
 ### Batch AVQI over a folder
