@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.post_pronunciation_assessment_response_200n_best_item import (
+        PostPronunciationAssessmentResponse200NBestItem,
+    )
+
 
 T = TypeVar("T", bound="PostPronunciationAssessmentResponse200")
 
@@ -15,75 +21,89 @@ T = TypeVar("T", bound="PostPronunciationAssessmentResponse200")
 class PostPronunciationAssessmentResponse200:
     """
     Attributes:
-        accuracy_score (float | Unset): Phoneme-level pronunciation accuracy score (0-100)
-        fluency_score (float | Unset): Natural speech flow and timing score (0-100)
-        completeness_score (float | Unset): Coverage of reference text score (0-100)
-        prosody_score (float | Unset): Speech qualities assessment score (0-100)
-        pron_score (float | Unset): Overall weighted pronunciation score
-        error (str | Unset): Error details with specific rejection reasons if applicable
+        recognition_status (str | Unset): Azure recognition status ("Success" when speech was recognized)
+        offset (str | Unset): Recognition start offset in 100-nanosecond units
+        duration (str | Unset): Recognition duration in 100-nanosecond units
+        display_text (str | Unset): The recognized text with proper formatting
+        n_best (list[PostPronunciationAssessmentResponse200NBestItem] | Unset): Array of recognition hypotheses; read
+            NBest[0]. It holds the recognized text (Lexical, ITN, MaskedITN, Display), Confidence, and the scores
+            AccuracyScore, FluencyScore, CompletenessScore, ProsodyScore and PronScore (0-100), then Words[]. Each word has
+            Word, Offset, Duration, AccuracyScore and ErrorType (None, Omission, Insertion, Mispronunciation,
+            UnexpectedBreak, MissingBreak, Monotone). Under 30 s, each word also has Syllables[] and Phonemes[] (each with
+            its AccuracyScore) and prosody Feedback.
     """
 
-    accuracy_score: float | Unset = UNSET
-    fluency_score: float | Unset = UNSET
-    completeness_score: float | Unset = UNSET
-    prosody_score: float | Unset = UNSET
-    pron_score: float | Unset = UNSET
-    error: str | Unset = UNSET
+    recognition_status: str | Unset = UNSET
+    offset: str | Unset = UNSET
+    duration: str | Unset = UNSET
+    display_text: str | Unset = UNSET
+    n_best: list[PostPronunciationAssessmentResponse200NBestItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        accuracy_score = self.accuracy_score
+        recognition_status = self.recognition_status
 
-        fluency_score = self.fluency_score
+        offset = self.offset
 
-        completeness_score = self.completeness_score
+        duration = self.duration
 
-        prosody_score = self.prosody_score
+        display_text = self.display_text
 
-        pron_score = self.pron_score
-
-        error = self.error
+        n_best: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.n_best, Unset):
+            n_best = []
+            for n_best_item_data in self.n_best:
+                n_best_item = n_best_item_data.to_dict()
+                n_best.append(n_best_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if accuracy_score is not UNSET:
-            field_dict["accuracyScore"] = accuracy_score
-        if fluency_score is not UNSET:
-            field_dict["fluencyScore"] = fluency_score
-        if completeness_score is not UNSET:
-            field_dict["completenessScore"] = completeness_score
-        if prosody_score is not UNSET:
-            field_dict["prosodyScore"] = prosody_score
-        if pron_score is not UNSET:
-            field_dict["pronScore"] = pron_score
-        if error is not UNSET:
-            field_dict["error"] = error
+        if recognition_status is not UNSET:
+            field_dict["RecognitionStatus"] = recognition_status
+        if offset is not UNSET:
+            field_dict["Offset"] = offset
+        if duration is not UNSET:
+            field_dict["Duration"] = duration
+        if display_text is not UNSET:
+            field_dict["DisplayText"] = display_text
+        if n_best is not UNSET:
+            field_dict["NBest"] = n_best
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.post_pronunciation_assessment_response_200n_best_item import (
+            PostPronunciationAssessmentResponse200NBestItem,
+        )
+
         d = dict(src_dict)
-        accuracy_score = d.pop("accuracyScore", UNSET)
+        recognition_status = d.pop("RecognitionStatus", UNSET)
 
-        fluency_score = d.pop("fluencyScore", UNSET)
+        offset = d.pop("Offset", UNSET)
 
-        completeness_score = d.pop("completenessScore", UNSET)
+        duration = d.pop("Duration", UNSET)
 
-        prosody_score = d.pop("prosodyScore", UNSET)
+        display_text = d.pop("DisplayText", UNSET)
 
-        pron_score = d.pop("pronScore", UNSET)
+        _n_best = d.pop("NBest", UNSET)
+        n_best: list[PostPronunciationAssessmentResponse200NBestItem] | Unset = UNSET
+        if _n_best is not UNSET:
+            n_best = []
+            for n_best_item_data in _n_best:
+                n_best_item = PostPronunciationAssessmentResponse200NBestItem.from_dict(
+                    n_best_item_data
+                )
 
-        error = d.pop("error", UNSET)
+                n_best.append(n_best_item)
 
         post_pronunciation_assessment_response_200 = cls(
-            accuracy_score=accuracy_score,
-            fluency_score=fluency_score,
-            completeness_score=completeness_score,
-            prosody_score=prosody_score,
-            pron_score=pron_score,
-            error=error,
+            recognition_status=recognition_status,
+            offset=offset,
+            duration=duration,
+            display_text=display_text,
+            n_best=n_best,
         )
 
         post_pronunciation_assessment_response_200.additional_properties = d

@@ -46,8 +46,9 @@ class PostVoiceAssessmentResponse200:
             sample_rate: 16000, channels: 1} or null.
         summary (PostVoiceAssessmentResponse200Summary | Unset): object - Key results: avqi, avqi_cpps,
             jitter_local_percent, shimmer_local_percent, mean_f0_hz, hnr_db, cpp_db, gne, h1_h2_db, abi, the severities
-            (jitter, shimmer, hnr, cpp, breathiness) and abnormal_flags [{measure, severity}]. A key is absent when its
-            measure failed.
+            (jitter, shimmer, hnr, cpp, breathiness), recording_level_dbfs and recording_quality (Good / Suboptimal / Poor,
+            the held vowel's level; Poor means the voice-quality numbers are unreliable) and abnormal_flags [{measure,
+            severity}]. A key is absent when its measure failed.
         details (PostVoiceAssessmentResponse200Details | Unset): object - Raw result of every underlying measure, keyed
             by measure (jitter_shimmer, cpp, gne, hnr, h1_h2, formants, spectral, voice_dynamics, gemaps, pitch, intensity,
             speech_percentage, speech_segments, avqi, abi, pronunciation).

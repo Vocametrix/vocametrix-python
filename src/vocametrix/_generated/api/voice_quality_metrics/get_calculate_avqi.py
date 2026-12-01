@@ -6,7 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.get_calculate_avqi_response_200 import GetCalculateAvqiResponse200
-from ...types import UNSET, Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -14,6 +14,7 @@ def _get_kwargs(
     cs_file_id: str,
     sv_file_id: str,
     version: str,
+    sample_rate: float | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -23,6 +24,8 @@ def _get_kwargs(
     params["svFileId"] = sv_file_id
 
     params["version"] = version
+
+    params["sampleRate"] = sample_rate
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -82,6 +85,7 @@ def sync_detailed(
     cs_file_id: str,
     sv_file_id: str,
     version: str,
+    sample_rate: float | Unset = UNSET,
 ) -> Response[Any | GetCalculateAvqiResponse200]:
     """Calculate AVQI metrics from connected speech and sustained vowel audio recordings
 
@@ -89,6 +93,7 @@ def sync_detailed(
         cs_file_id (str):
         sv_file_id (str):
         version (str):
+        sample_rate (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,6 +107,7 @@ def sync_detailed(
         cs_file_id=cs_file_id,
         sv_file_id=sv_file_id,
         version=version,
+        sample_rate=sample_rate,
     )
 
     response = client.get_httpx_client().request(
@@ -117,6 +123,7 @@ def sync(
     cs_file_id: str,
     sv_file_id: str,
     version: str,
+    sample_rate: float | Unset = UNSET,
 ) -> Any | GetCalculateAvqiResponse200 | None:
     """Calculate AVQI metrics from connected speech and sustained vowel audio recordings
 
@@ -124,6 +131,7 @@ def sync(
         cs_file_id (str):
         sv_file_id (str):
         version (str):
+        sample_rate (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,6 +146,7 @@ def sync(
         cs_file_id=cs_file_id,
         sv_file_id=sv_file_id,
         version=version,
+        sample_rate=sample_rate,
     ).parsed
 
 
@@ -147,6 +156,7 @@ async def asyncio_detailed(
     cs_file_id: str,
     sv_file_id: str,
     version: str,
+    sample_rate: float | Unset = UNSET,
 ) -> Response[Any | GetCalculateAvqiResponse200]:
     """Calculate AVQI metrics from connected speech and sustained vowel audio recordings
 
@@ -154,6 +164,7 @@ async def asyncio_detailed(
         cs_file_id (str):
         sv_file_id (str):
         version (str):
+        sample_rate (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,6 +178,7 @@ async def asyncio_detailed(
         cs_file_id=cs_file_id,
         sv_file_id=sv_file_id,
         version=version,
+        sample_rate=sample_rate,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,6 +192,7 @@ async def asyncio(
     cs_file_id: str,
     sv_file_id: str,
     version: str,
+    sample_rate: float | Unset = UNSET,
 ) -> Any | GetCalculateAvqiResponse200 | None:
     """Calculate AVQI metrics from connected speech and sustained vowel audio recordings
 
@@ -187,6 +200,7 @@ async def asyncio(
         cs_file_id (str):
         sv_file_id (str):
         version (str):
+        sample_rate (float | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -202,5 +216,6 @@ async def asyncio(
             cs_file_id=cs_file_id,
             sv_file_id=sv_file_id,
             version=version,
+            sample_rate=sample_rate,
         )
     ).parsed

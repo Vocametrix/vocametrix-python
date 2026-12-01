@@ -120,6 +120,9 @@ from .post_offline_speech_to_text_body import PostOfflineSpeechToTextBody
 from .post_offline_speech_to_text_response_200 import PostOfflineSpeechToTextResponse200
 from .post_pronunciation_assessment_body import PostPronunciationAssessmentBody
 from .post_pronunciation_assessment_response_200 import PostPronunciationAssessmentResponse200
+from .post_pronunciation_assessment_response_200n_best_item import (
+    PostPronunciationAssessmentResponse200NBestItem,
+)
 from .post_pronunciation_assessment_with_pitch_body import PostPronunciationAssessmentWithPitchBody
 from .post_pronunciation_assessment_with_pitch_response_200 import (
     PostPronunciationAssessmentWithPitchResponse200,
@@ -294,6 +297,7 @@ __all__ = (
     "PostOfflineSpeechToTextResponse200",
     "PostPronunciationAssessmentBody",
     "PostPronunciationAssessmentResponse200",
+    "PostPronunciationAssessmentResponse200NBestItem",
     "PostPronunciationAssessmentWithPitchBody",
     "PostPronunciationAssessmentWithPitchResponse200",
     "PostPronunciationAssessmentWithPitchResponse200NBestItem",

@@ -25,12 +25,10 @@ class PostPronunciationAssessmentWithPitchResponse200:
         offset (str | Unset): Recognition start offset in 100-nanosecond units
         duration (str | Unset): Recognition duration in 100-nanosecond units
         display_text (str | Unset): The recognized text with proper formatting
-        n_best (list[PostPronunciationAssessmentWithPitchResponse200NBestItem] | Unset): Array of N-best recognition
-            hypotheses. Each NBest[i] contains the standard Azure pronunciation fields (Confidence, Lexical, ITN, MaskedITN,
-            Display, PronunciationAssessment, Words[]) — and each NBest[i].Words[j] is augmented with an additional `Pitch`
-            array containing F0 samples (Hz) measured over the word's timespan via parselmouth. Words[j] also carry the
-            standard Azure fields: Word, Offset, Duration, PronunciationAssessment {AccuracyScore, ErrorType}, Phonemes[],
-            Syllables[].
+        n_best (list[PostPronunciationAssessmentWithPitchResponse200NBestItem] | Unset): Same fields as
+            /api/pronunciation-assessment (scores on NBest[0], then Words[] with Word, Offset, Duration, AccuracyScore,
+            ErrorType, and under 30 s Syllables[] and Phonemes[]). Each word also carries a `Pitch` array of F0 samples (Hz)
+            measured over the word's timespan via parselmouth.
     """
 
     recognition_status: str | Unset = UNSET
