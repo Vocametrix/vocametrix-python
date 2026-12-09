@@ -75,7 +75,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     sv_file_id: str,
 ) -> Response[Any | GetCalculateGneResponse200]:
-    """Calculate GNE using the validated Michaelis algorithm implemented in Praat
+    """Calculate GNE using the Michaelis algorithm implemented in Praat. Returns 422 with the reason in the
+    body when the re…
 
     Args:
         sv_file_id (str):
@@ -104,7 +105,8 @@ def sync(
     client: AuthenticatedClient,
     sv_file_id: str,
 ) -> Any | GetCalculateGneResponse200 | None:
-    """Calculate GNE using the validated Michaelis algorithm implemented in Praat
+    """Calculate GNE using the Michaelis algorithm implemented in Praat. Returns 422 with the reason in the
+    body when the re…
 
     Args:
         sv_file_id (str):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     sv_file_id: str,
 ) -> Response[Any | GetCalculateGneResponse200]:
-    """Calculate GNE using the validated Michaelis algorithm implemented in Praat
+    """Calculate GNE using the Michaelis algorithm implemented in Praat. Returns 422 with the reason in the
+    body when the re…
 
     Args:
         sv_file_id (str):
@@ -155,7 +158,8 @@ async def asyncio(
     client: AuthenticatedClient,
     sv_file_id: str,
 ) -> Any | GetCalculateGneResponse200 | None:
-    """Calculate GNE using the validated Michaelis algorithm implemented in Praat
+    """Calculate GNE using the Michaelis algorithm implemented in Praat. Returns 422 with the reason in the
+    body when the re…
 
     Args:
         sv_file_id (str):

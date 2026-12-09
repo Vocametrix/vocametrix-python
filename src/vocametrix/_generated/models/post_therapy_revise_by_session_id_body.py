@@ -15,7 +15,7 @@ T = TypeVar("T", bound="PostTherapyReviseBySessionIdBody")
 class PostTherapyReviseBySessionIdBody:
     """
     Attributes:
-        feedback (str): Body — required for the deprecation handler to confirm intent (returns 400 if missing).
+        feedback (str): Body. Required: a missing or empty value returns 400 before anything else is checked.
         max_iterations (int | Unset): Body, optional. Accepted but unused.
     """
 

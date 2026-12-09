@@ -30,6 +30,11 @@ class GetCalculateAvqiResponse200:
             values indicate steeper spectral roll-off
         ltas_tilt (str | Unset): Spectral tilt of trend line through long-term average spectrum 1-10kHz (dB). Indicates
             overall spectral balance and voice quality
+        analysis_version (str | Unset): string - The algorithm version used: "v02.03" or "v03.01" (echoes the version
+            parameter)
+        vowel_segment (float | Unset): string - "central 3 s" when the central 3 seconds of a longer sustained vowel
+            were analysed, "whole" when the vowel lasts 3 seconds or less
+        sample_rate (float | Unset): number - 11025. Present only when the sampleRate parameter was sent
     """
 
     avqi: float | Unset = UNSET
@@ -39,6 +44,9 @@ class GetCalculateAvqiResponse200:
     shimmer_d_b: str | Unset = UNSET
     ltas_slope: float | Unset = UNSET
     ltas_tilt: str | Unset = UNSET
+    analysis_version: str | Unset = UNSET
+    vowel_segment: float | Unset = UNSET
+    sample_rate: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,6 +63,12 @@ class GetCalculateAvqiResponse200:
         ltas_slope = self.ltas_slope
 
         ltas_tilt = self.ltas_tilt
+
+        analysis_version = self.analysis_version
+
+        vowel_segment = self.vowel_segment
+
+        sample_rate = self.sample_rate
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -73,6 +87,12 @@ class GetCalculateAvqiResponse200:
             field_dict["LTAS_slope"] = ltas_slope
         if ltas_tilt is not UNSET:
             field_dict["LTAS_tilt"] = ltas_tilt
+        if analysis_version is not UNSET:
+            field_dict["ANALYSIS_VERSION"] = analysis_version
+        if vowel_segment is not UNSET:
+            field_dict["VOWEL_SEGMENT"] = vowel_segment
+        if sample_rate is not UNSET:
+            field_dict["SAMPLE_RATE"] = sample_rate
 
         return field_dict
 
@@ -93,6 +113,12 @@ class GetCalculateAvqiResponse200:
 
         ltas_tilt = d.pop("LTAS_tilt", UNSET)
 
+        analysis_version = d.pop("ANALYSIS_VERSION", UNSET)
+
+        vowel_segment = d.pop("VOWEL_SEGMENT", UNSET)
+
+        sample_rate = d.pop("SAMPLE_RATE", UNSET)
+
         get_calculate_avqi_response_200 = cls(
             avqi=avqi,
             cpps=cpps,
@@ -101,6 +127,9 @@ class GetCalculateAvqiResponse200:
             shimmer_d_b=shimmer_d_b,
             ltas_slope=ltas_slope,
             ltas_tilt=ltas_tilt,
+            analysis_version=analysis_version,
+            vowel_segment=vowel_segment,
+            sample_rate=sample_rate,
         )
 
         get_calculate_avqi_response_200.additional_properties = d

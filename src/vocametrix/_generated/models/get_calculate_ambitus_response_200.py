@@ -18,17 +18,17 @@ class GetCalculateAmbitusResponse200:
         ambitus_semitones (str | Unset): Voice range in semitones (12 × log₂(F0_max/F0_min))
         ambitus_octaves (str | Unset): Voice range in octaves (semitones ÷ 12)
         frequency_ratio (float | Unset): Ratio of highest to lowest frequency (F0_max/F0_min)
-        range_classification (str | Unset): Age-appropriate range assessment (Excellent/Normal/Reduced/Severely reduced)
+        range_classification (str | Unset): Always "Not classified (no validated cutoff to our knowledge)"
         f0_min (float | Unset): Minimum fundamental frequency in Hz
         f0_max (float | Unset): Maximum fundamental frequency in Hz
         f0_mean (float | Unset): Mean fundamental frequency in Hz
         f0_median (float | Unset): Median fundamental frequency in Hz
         patient_age (str | Unset): Patient age used in analysis
-        patient_gender (str | Unset): Patient gender (Male/Female)
-        age_group (str | Unset): Age category (Child/Adolescent/Adult)
+        patient_gender (str | Unset): Patient gender label (Male/Female)
+        age_group (str | Unset): Age category used for the pitch limits: "Child (prepubescent)", "Adolescent" or "Adult"
         pitch_floor (float | Unset): Lower limit for pitch tracking in Hz
         pitch_ceiling (float | Unset): Upper limit for pitch tracking in Hz
-        analysis_method (str | Unset): Analysis technique used (vocal range, F0 only)
+        analysis_method (str | Unset): Analysis technique used. Always "Vocal Range (Ambitus)" (F0 only)
     """
 
     ambitus_semitones: str | Unset = UNSET

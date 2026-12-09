@@ -24,16 +24,18 @@ T = TypeVar("T", bound="PostVoiceMetricsInterpreterBody")
 class PostVoiceMetricsInterpreterBody:
     """
     Attributes:
-        metrics (PostVoiceMetricsInterpreterBodyMetrics): REQUIRED. Object of voice metrics — typical keys: jitter,
-            shimmer, hnr, cpps, etc. (validated server-side).
+        metrics (PostVoiceMetricsInterpreterBodyMetrics): REQUIRED. Object of voice metrics. At least one of jitter,
+            shimmer, hnr, cpp is required. Accepted keys: jitter, shimmer, hnr, cpp, projection, stability, spectralMean,
+            alphaRatio, gne, h1h2, f1, f2. Other keys are ignored.
         age (int): REQUIRED. Patient age in years (1–120).
         gender (str): REQUIRED. "male" | "female" | "other".
-        language_code (str | Unset): Optional. Output language code — server applies a default via validateLanguageCode
-            if omitted.
+        language_code (str | Unset): Optional. Output language code. A missing or unsupported value falls back to "en-
+            US".
         thread_id (str | Unset): Optional. Azure AI Foundry thread ID for multi-turn continuity.
-        praat_results (PostVoiceMetricsInterpreterBodyPraatResults | Unset): Optional. Full Praat output object — when
-            present, the server merges F0 / expected-range fields into the metrics for richer interpretation.
-        email (str | Unset): Optional. Used by the credit-validation flow.
+        praat_results (PostVoiceMetricsInterpreterBodyPraatResults | Unset): Optional. Praat output object. Only these
+            keys are read and added to the metrics: MEAN_F0, F1_MEAN, F2_MEAN, F3_MEAN, PATIENT_AGE, PATIENT_GENDER,
+            AGE_GROUP. Other keys are ignored.
+        email (str | Unset): Optional. Accepted but ignored.
     """
 
     metrics: PostVoiceMetricsInterpreterBodyMetrics

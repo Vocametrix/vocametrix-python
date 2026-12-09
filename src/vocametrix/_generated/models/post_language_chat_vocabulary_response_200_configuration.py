@@ -11,7 +11,7 @@ T = TypeVar("T", bound="PostLanguageChatVocabularyResponse200Configuration")
 
 @_attrs_define
 class PostLanguageChatVocabularyResponse200Configuration:
-    """Object containing the current language, age level, and topic"""
+    """Object: { language, nativeLanguage, ageLevel, topic, purpose }. purpose is "vocabulary" for this endpoint."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

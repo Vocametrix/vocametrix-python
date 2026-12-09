@@ -15,18 +15,18 @@ T = TypeVar("T", bound="GetCalculateGneResponse200")
 class GetCalculateGneResponse200:
     """
     Attributes:
-        gne_value (float | Unset): Glottal-to-Noise Excitation Ratio on 0-1 scale. Example: 0.425
+        gne_value (float | Unset): Glottal-to-Noise Excitation Ratio on 0-1 scale. -999 when it cannot be computed.
+            Example: 0.425
         gne_db (float | Unset): 10*log10(GNE/(1-GNE)), a Vocametrix convenience transform, not a standard GNE measure
-            (Michaelis 1997 reports GNE on its 0-1 scale). Example: -1.3
-        mean_f0 (float | Unset): Average fundamental frequency in Hz. Example: 205.3
+            (Michaelis 1997 reports GNE on its 0-1 scale). -999 when it cannot be computed. Example: -1.3
+        mean_f0 (float | Unset): Average fundamental frequency in Hz (-999 when it cannot be computed). Example: 205.3
         f0_std (float | Unset): F0 standard deviation indicating pitch stability in Hz. Example: 8.3
-        hnr (float | Unset): Harmonics-to-noise ratio in dB (for comparison with GNE). Example: 12.8
-        gender (str | Unset): Sex inferred from F0 against reference ranges (men about 88-172 Hz, women about 194-314
-            Hz, Banh 2009), otherwise "Undetermined (...)". Example: "Female"
-        voice_quality (str | Unset): No verdict: to our knowledge, no validated cutoff exists for Praat GNE. Example:
-            "Not classified (no validated cutoff to our knowledge)"
-        clinical_recommendation (str | Unset): Fixed guidance text. Example: "To our knowledge, no validated diagnostic
-            cutoff for GNE in Praat. Interpret with other measures and perceptual evaluation"
+        hnr (float | Unset): Harmonics-to-noise ratio in dB (for comparison with GNE). -999 when it cannot be computed.
+            Example: 12.8
+        gender (str | Unset): Always "Undetermined (sex cannot be determined from F0)"
+        voice_quality (str | Unset): Legacy text field; the API does not classify the result. Always "Not classified"
+        clinical_recommendation (str | Unset): Fixed text. Always "Published GNE references depend on the scale,
+            bandwidth, analysis and population."
         method (str | Unset): Calculation method identifier. Example: "Native_Praat_GNE"
         analysis_type (str | Unset): Analysis type descriptor. Example: "Native_Praat_GNE"
         frequency_range (str | Unset): Frequency range analyzed. Example: "500-4500 Hz"

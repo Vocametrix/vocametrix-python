@@ -76,7 +76,7 @@ def sync_detailed(
     body: PostClassifyEstonianVowelBody,
 ) -> Response[Any | PostClassifyEstonianVowelResponse200]:
     """Synchronous Estonian vowel classifier. Submit a fileId, receive the predicted vowel and confidence
-    in the response.
+    in the response. E…
 
     Args:
         body (PostClassifyEstonianVowelBody):
@@ -106,7 +106,7 @@ def sync(
     body: PostClassifyEstonianVowelBody,
 ) -> Any | PostClassifyEstonianVowelResponse200 | None:
     """Synchronous Estonian vowel classifier. Submit a fileId, receive the predicted vowel and confidence
-    in the response.
+    in the response. E…
 
     Args:
         body (PostClassifyEstonianVowelBody):
@@ -131,7 +131,7 @@ async def asyncio_detailed(
     body: PostClassifyEstonianVowelBody,
 ) -> Response[Any | PostClassifyEstonianVowelResponse200]:
     """Synchronous Estonian vowel classifier. Submit a fileId, receive the predicted vowel and confidence
-    in the response.
+    in the response. E…
 
     Args:
         body (PostClassifyEstonianVowelBody):
@@ -159,7 +159,7 @@ async def asyncio(
     body: PostClassifyEstonianVowelBody,
 ) -> Any | PostClassifyEstonianVowelResponse200 | None:
     """Synchronous Estonian vowel classifier. Submit a fileId, receive the predicted vowel and confidence
-    in the response.
+    in the response. E…
 
     Args:
         body (PostClassifyEstonianVowelBody):

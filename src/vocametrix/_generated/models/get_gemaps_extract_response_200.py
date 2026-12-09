@@ -30,6 +30,10 @@ T = TypeVar("T", bound="GetGemapsExtractResponse200")
 class GetGemapsExtractResponse200:
     """
     Attributes:
+        success (bool | Unset): boolean - false with status "too_short" when the file is shorter than 2 seconds (HTTP
+            status stays 200).
+        status (str | Unset): string - "optimal" or "acceptable" for files up to 8 s, "chunked_processing" for longer
+            files, "too_short" on failure.
         features (GetGemapsExtractResponse200Features | Unset): Object (files up to 8 s) of GeMAPS v01b functionals as
             emitted by openSMILE (e.g. F0semitoneFrom27.5Hz_sma3nz_amean, loudness_sma3_amean, jitterLocal_sma3nz_amean,
             shimmerLocaldB_sma3nz_amean, HNRdBACF_sma3nz_amean, F1frequency_sma3nz_amean), plus speech_percentage and
@@ -37,13 +41,18 @@ class GetGemapsExtractResponse200:
             the canonical list.
         combined_features (GetGemapsExtractResponse200CombinedFeatures | Unset): Object (files over 8 s) with one entry
             per feature: `{ mean, min, max, std, median, count }` across chunks; the per-chunk results are in `chunks`.
-        chunk_info (GetGemapsExtractResponse200ChunkInfo | Unset): Object describing chunking: `{ total_chunks: number,
-            current_chunk: number, start_time: number, duration: number, is_chunked: boolean }`. For files ≤ 8 s, is_chunked
-            is false and the whole file produces one result.
+        chunk_info (GetGemapsExtractResponse200ChunkInfo | Unset): Object describing chunking. Files up to 8 s: `{
+            total_chunks: 1, current_chunk: 1, start_time: 0, duration: number, is_chunked: false }`. Files over 8 s: `{
+            total_chunks: number, chunk_duration_max: 8, is_chunked: true, processing_strategy: "temporal_segmentation" }`;
+            each entry of `chunks` carries its own `chunk_info` `{ chunk_number, total_chunks, start_time, duration,
+            is_chunked: true }`.
         metadata (GetGemapsExtractResponse200Metadata | Unset): Object: `{ file_id: string, processing_duration_seconds:
-            number, analysis_type: "single_chunk" | "chunked" }`.
+            number, analysis_type: "single_chunk" | "chunked" }`. processing_duration_seconds is the duration of the audio,
+            not the computation time.
     """
 
+    success: bool | Unset = UNSET
+    status: str | Unset = UNSET
     features: GetGemapsExtractResponse200Features | Unset = UNSET
     combined_features: GetGemapsExtractResponse200CombinedFeatures | Unset = UNSET
     chunk_info: GetGemapsExtractResponse200ChunkInfo | Unset = UNSET
@@ -51,6 +60,10 @@ class GetGemapsExtractResponse200:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        success = self.success
+
+        status = self.status
+
         features: dict[str, Any] | Unset = UNSET
         if not isinstance(self.features, Unset):
             features = self.features.to_dict()
@@ -70,6 +83,10 @@ class GetGemapsExtractResponse200:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if success is not UNSET:
+            field_dict["success"] = success
+        if status is not UNSET:
+            field_dict["status"] = status
         if features is not UNSET:
             field_dict["features"] = features
         if combined_features is not UNSET:
@@ -97,6 +114,10 @@ class GetGemapsExtractResponse200:
         )
 
         d = dict(src_dict)
+        success = d.pop("success", UNSET)
+
+        status = d.pop("status", UNSET)
+
         _features = d.pop("features", UNSET)
         features: GetGemapsExtractResponse200Features | Unset
         if isinstance(_features, Unset):
@@ -128,6 +149,8 @@ class GetGemapsExtractResponse200:
             metadata = GetGemapsExtractResponse200Metadata.from_dict(_metadata)
 
         get_gemaps_extract_response_200 = cls(
+            success=success,
+            status=status,
             features=features,
             combined_features=combined_features,
             chunk_info=chunk_info,

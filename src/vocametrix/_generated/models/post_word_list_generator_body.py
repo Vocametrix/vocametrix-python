@@ -19,10 +19,10 @@ T = TypeVar("T", bound="PostWordListGeneratorBody")
 class PostWordListGeneratorBody:
     """
     Attributes:
-        language (str): Target language for words (english, french, spanish, german)
-        age (int): Patient age range (e.g., "3-6 years", "7-12 years", "adults")
-        selected_sound (PostWordListGeneratorBodySelectedSound): Object containing symbol (IPA phoneme) and position
-            (beginning/middle/end/random)
+        language (str): REQUIRED. Target language for words (english, french, spanish, german)
+        age (int): REQUIRED. Patient age range (e.g., "3-6 years", "7-12 years", "adults")
+        selected_sound (PostWordListGeneratorBodySelectedSound): REQUIRED. Object containing symbol (IPA phoneme) and
+            position (beginning/middle/end/random)
     """
 
     language: str

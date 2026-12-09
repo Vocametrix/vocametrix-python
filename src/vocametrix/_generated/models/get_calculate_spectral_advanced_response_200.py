@@ -19,7 +19,8 @@ class GetCalculateSpectralAdvancedResponse200:
         spectral_sd (float | Unset): Standard deviation of spectral distribution in Hz. Example: 623.8
         spectral_skewness (float | Unset): Third moment indicating spectral asymmetry. Example: 0.85
         spectral_kurtosis (float | Unset): Fourth moment indicating spectral peakedness. Example: 2.34
-        alpha_ratio (float | Unset): Energy ratio below/above 1 kHz in dB. Example: 4.2
+        alpha_ratio (float | Unset): Alpha ratio in dB: 10 x log10(energy 1-5 kHz / energy 50-1000 Hz). Usually
+            negative: a lower value means less energy above 1 kHz. Example: -15.2
         l1_l0 (float | Unset): First formant to fundamental energy difference in dB. Example: -8.5
         h1_h2 (float | Unset): First to second harmonic amplitude difference in dB. Example: 3.8
         h1_a1 (float | Unset): First harmonic to first formant amplitude difference in dB. Example: -5.2
@@ -33,22 +34,29 @@ class GetCalculateSpectralAdvancedResponse200:
         f1_mean (float | Unset): Mean first formant frequency in Hz. Example: 685.4
         f2_mean (float | Unset): Mean second formant frequency in Hz. Example: 1247.8
         f3_mean (float | Unset): Mean third formant frequency in Hz. Example: 2856.1
-        gender (str | Unset): Gender classification result. Example: "Female"
-        voice_pattern (str | Unset): Clinical classification. Example: "Balanced voice pattern"
-        breathiness_level (str | Unset): Breathiness assessment. Example: "Minimal breathiness"
-        voice_stability (str | Unset): Stability classification. Example: "Good stability"
-        spectral_health (str | Unset): Overall spectral assessment. Example: "Healthy spectral characteristics"
+        gender (str | Unset): Gender label echoed from the request ("Male", "Female" or "Other/Unknown"). Not detected
+            from the voice. Example: "Female"
+        voice_pattern (str | Unset): Always "Not classified (no validated cutoff to our knowledge)"
+        breathiness_level (str | Unset): Always "Not classified (no validated cutoff to our knowledge)"
+        voice_stability (str | Unset): Always "Not classified (no validated cutoff to our knowledge)"
+        spectral_health (str | Unset): Always "Not classified (no validated cutoff to our knowledge)"
         patient_age (int | Unset): Patient age used in analysis. Example: 35
-        patient_gender (str | Unset): Patient gender classification. Example: "Female"
-        age_group (str | Unset): Age group classification. Example: "Young Adult"
-        age_note (str | Unset): Age-related clinical note. Example: "Age within normal vocal range"
-        f0_note (str | Unset): F0 validation note. Example: "F0 within expected range"
-        f0_validity (str | Unset): F0 validation status. Example: "Valid"
-        gender_spectral_note (str | Unset): Gender-specific spectral note. Example: "Female spectral characteristics
-            confirmed"
-        expected_f0_min (float | Unset): Expected minimum F0 for age/gender. Example: 165.4
-        expected_f0_max (float | Unset): Expected maximum F0 for age/gender. Example: 294.3
-        spectral_mean_expected (float | Unset): Expected spectral mean for demographics. Example: 1923.5
+        patient_gender (str | Unset): Patient gender label echoed from the request. Example: "Female"
+        age_group (str | Unset): Age group, context only: "Child/Adolescent (<18)", "Young adult (18-44)", "Middle-aged
+            (45-64)" or "Elderly (≥65)"
+        age_note (str | Unset): Age group note, context only. Example: "Adult spectral patterns expected"
+        f0_note (str | Unset): F0 note: "Measured F0, without a population reference in this analysis", or "F0 detection
+            failed (no reliable pitch found)"
+        f0_validity (str | Unset): F0 status: "Measured" or "Failed"
+        gender_spectral_note (str | Unset): Always "Reported sex selects analysis settings only"
+        formant_validity (str | Unset): Position of the mean F1, F2 and F3 relative to broad formant ranges for the
+            reported gender: "Normal" (all three inside), "Mild deviation" (one outside) or "Significant deviation" (two or
+            more outside). A plausibility check on the formant tracking, not a voice assessment
+        expected_f0_min (str | Unset): Always null: no expected F0 range is applied
+        expected_f0_max (str | Unset): Always null: no expected F0 range is applied
+        spectral_mean_expected (str | Unset): Always null: no expected spectral mean is applied
+        spectral_adjustment (str | Unset): Always 0 (no age adjustment), kept for API compatibility
+        alpha_ratio_threshold (str | Unset): Always null: no alpha ratio cut-off is applied
     """
 
     spectral_mean: float | Unset = UNSET
@@ -80,9 +88,12 @@ class GetCalculateSpectralAdvancedResponse200:
     f0_note: str | Unset = UNSET
     f0_validity: str | Unset = UNSET
     gender_spectral_note: str | Unset = UNSET
-    expected_f0_min: float | Unset = UNSET
-    expected_f0_max: float | Unset = UNSET
-    spectral_mean_expected: float | Unset = UNSET
+    formant_validity: str | Unset = UNSET
+    expected_f0_min: str | Unset = UNSET
+    expected_f0_max: str | Unset = UNSET
+    spectral_mean_expected: str | Unset = UNSET
+    spectral_adjustment: str | Unset = UNSET
+    alpha_ratio_threshold: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -144,11 +155,17 @@ class GetCalculateSpectralAdvancedResponse200:
 
         gender_spectral_note = self.gender_spectral_note
 
+        formant_validity = self.formant_validity
+
         expected_f0_min = self.expected_f0_min
 
         expected_f0_max = self.expected_f0_max
 
         spectral_mean_expected = self.spectral_mean_expected
+
+        spectral_adjustment = self.spectral_adjustment
+
+        alpha_ratio_threshold = self.alpha_ratio_threshold
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -211,12 +228,18 @@ class GetCalculateSpectralAdvancedResponse200:
             field_dict["F0_VALIDITY"] = f0_validity
         if gender_spectral_note is not UNSET:
             field_dict["GENDER_SPECTRAL_NOTE"] = gender_spectral_note
+        if formant_validity is not UNSET:
+            field_dict["FORMANT_VALIDITY"] = formant_validity
         if expected_f0_min is not UNSET:
             field_dict["EXPECTED_F0_MIN"] = expected_f0_min
         if expected_f0_max is not UNSET:
             field_dict["EXPECTED_F0_MAX"] = expected_f0_max
         if spectral_mean_expected is not UNSET:
             field_dict["SPECTRAL_MEAN_EXPECTED"] = spectral_mean_expected
+        if spectral_adjustment is not UNSET:
+            field_dict["SPECTRAL_ADJUSTMENT"] = spectral_adjustment
+        if alpha_ratio_threshold is not UNSET:
+            field_dict["ALPHA_RATIO_THRESHOLD"] = alpha_ratio_threshold
 
         return field_dict
 
@@ -281,11 +304,17 @@ class GetCalculateSpectralAdvancedResponse200:
 
         gender_spectral_note = d.pop("GENDER_SPECTRAL_NOTE", UNSET)
 
+        formant_validity = d.pop("FORMANT_VALIDITY", UNSET)
+
         expected_f0_min = d.pop("EXPECTED_F0_MIN", UNSET)
 
         expected_f0_max = d.pop("EXPECTED_F0_MAX", UNSET)
 
         spectral_mean_expected = d.pop("SPECTRAL_MEAN_EXPECTED", UNSET)
+
+        spectral_adjustment = d.pop("SPECTRAL_ADJUSTMENT", UNSET)
+
+        alpha_ratio_threshold = d.pop("ALPHA_RATIO_THRESHOLD", UNSET)
 
         get_calculate_spectral_advanced_response_200 = cls(
             spectral_mean=spectral_mean,
@@ -317,9 +346,12 @@ class GetCalculateSpectralAdvancedResponse200:
             f0_note=f0_note,
             f0_validity=f0_validity,
             gender_spectral_note=gender_spectral_note,
+            formant_validity=formant_validity,
             expected_f0_min=expected_f0_min,
             expected_f0_max=expected_f0_max,
             spectral_mean_expected=spectral_mean_expected,
+            spectral_adjustment=spectral_adjustment,
+            alpha_ratio_threshold=alpha_ratio_threshold,
         )
 
         get_calculate_spectral_advanced_response_200.additional_properties = d

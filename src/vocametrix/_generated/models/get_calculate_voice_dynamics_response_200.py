@@ -46,30 +46,47 @@ class GetCalculateVoiceDynamicsResponse200:
         reliability_flag (int | Unset): Integer flag indicating whether the analysis is reliable.
         relative_max_threshold_high (str | Unset): Computed reference threshold (high).
         relative_max_threshold_moderate (str | Unset): Computed reference threshold (moderate).
-        gender_detected (str | Unset): Gender inferred from F0 statistics.
+        gender_detected (str | Unset): Always "Undetermined (sex cannot be determined from F0)".
         gender_provided (str | Unset): Echo of the gender parameter as supplied.
-        projection_capability (str | Unset): Categorical: e.g. "Strong", "Adequate", "Reduced".
-        intensity_stability (str | Unset): Categorical clinical label for intensity stability.
-        vocal_effort (str | Unset): Categorical: e.g. "Normal", "Increased", "Reduced".
-        coordination (str | Unset): Categorical: how well pitch and intensity co-vary.
-        fatigue_indicator (str | Unset): Categorical: "None" | "Mild" | "Severe".
-        fatigue_risk (str | Unset): Categorical risk level.
-        monotonicity (str | Unset): Categorical: "Monotonous" | "Normal variation" | etc.
-        monotonicity_level (str | Unset): Categorical severity of monotonicity.
-        monotonicity_confidence (str | Unset): Categorical confidence: "High" | "Moderate" | "Low".
-        intensity_control (str | Unset): Categorical assessment of intensity control.
-        clinical_interpretation (str | Unset): Free-form clinical text summary.
-        clinical_recommendation (str | Unset): Free-form clinical recommendation text.
-        professional_voice (str | Unset): Categorical: assessment of professional-voice readiness.
-        calibration_note (float | Unset): Note about absolute dB calibration (recordings are typically uncalibrated).
+        projection_capability (str | Unset): One of "Strong relative projection (high dynamic range)", "Moderate
+            relative projection", "Weak relative projection", "Very weak relative projection (limited dynamic range)".
+        intensity_stability (float | Unset): One of "Very stable (SD ≤ 2 dB)", "Stable (SD ≤ 4 dB)", "Moderately
+            variable (SD ≤ 6 dB)", "Highly variable (SD > 6 dB)".
+        vocal_effort (str | Unset): One of "High relative effort (large range, variable)", "Moderate relative effort",
+            "Low relative effort", "Minimal relative effort (very limited range)".
+        coordination (str | Unset): How pitch and intensity co-vary: "Strong positive pitch-intensity coordination",
+            "Moderate positive pitch-intensity coordination", "Weak pitch-intensity coordination", "Moderate negative pitch-
+            intensity coordination", "Strong negative pitch-intensity coordination" or "Cannot assess (pitch detection
+            failed)".
+        fatigue_indicator (float | Unset): One of "Possible fatigue (intensity declining > <fatigueThreshold> dB/s)",
+            "Mild fatigue pattern (intensity declining > <mildFatigueThreshold> dB/s)", "No significant fatigue pattern
+            detected".
+        fatigue_risk (str | Unset): "High" | "Moderate" | "Low", following FATIGUE_INDICATOR.
+        monotonicity (str | Unset): One of "Highly monotonous (all criteria met)", "Moderately monotonous (2/3 criteria
+            met)", "Mildly monotonous (1/3 criteria met)", "Normal variability (no monotonicity criteria met)".
+        monotonicity_level (str | Unset): "Severe" | "Moderate" | "Mild" | "Normal", following MONOTONICITY.
+        monotonicity_confidence (float | Unset): "Normal confidence" | "Moderate confidence" (intensity SD above 10 dB)
+            | "Low confidence" (SD above 15 dB or CV not computable).
+        intensity_control (str | Unset): One of "Excellent intensity control", "Good intensity control", "Moderate
+            intensity control", "Poor intensity control", from the sum of the three scores. To our knowledge, not a
+            validated cut-off.
+        clinical_interpretation (str | Unset): Fixed text chosen from CONTROL_SCORE. To our knowledge, not based on a
+            validated cut-off: do not use it as a diagnosis.
+        clinical_recommendation (str | Unset): Fixed text chosen from the scores and FATIGUE_RISK. To our knowledge, not
+            based on a validated cut-off.
+        professional_voice (str | Unset): "Suitable for professional voice use" or "May benefit from voice training for
+            professional use". To our knowledge, not a validated cut-off.
+        calibration_note (float | Unset): Always "All intensity values are relative dB (uncalibrated)".
         visualization_note (str | Unset): Hint for downstream visualizers.
         patient_age (str | Unset): Echo of the input age.
-        age_group (str | Unset): Categorical age group (Child / Adolescent / Adult / Older Adult).
-        presbylaryngis_risk (str | Unset): Categorical age flag, informational only: to our knowledge, no validated
-            presbylaryngis cut-off on these measures.
-        presbylaryngis_age_threshold (str | Unset): Age above which the flag is set (internal setting, not a validated
-            cut-off).
-        expected_intensity_range (str | Unset): Expected intensity range string for this demographic.
+        age_group (str | Unset): Age group, informational: "Young adult (<45)", "Middle-aged (45-64)" or "Elderly (≥65)"
+            (for male the upper bounds are 69 and 70).
+        presbylaryngis_risk (str | Unset): Age flag, 0 or 1 (1 when the age reaches PRESBYLARYNGIS_AGE_THRESHOLD),
+            informational only: to our knowledge, no validated presbylaryngis cut-off on these measures.
+        presbylaryngis_age_threshold (str | Unset): Age from which the flag is set: 70 for male, 65 otherwise (internal
+            setting, not a validated cut-off).
+        expected_intensity_range (str | Unset): Fixed text for the gender: "Typically higher baseline intensity" (male),
+            "Typically lower baseline intensity" (female) or "Variable baseline intensity" (other). Not a measured range.
     """
 
     intensity_mean: float | Unset = UNSET
@@ -106,14 +123,14 @@ class GetCalculateVoiceDynamicsResponse200:
     gender_detected: str | Unset = UNSET
     gender_provided: str | Unset = UNSET
     projection_capability: str | Unset = UNSET
-    intensity_stability: str | Unset = UNSET
+    intensity_stability: float | Unset = UNSET
     vocal_effort: str | Unset = UNSET
     coordination: str | Unset = UNSET
-    fatigue_indicator: str | Unset = UNSET
+    fatigue_indicator: float | Unset = UNSET
     fatigue_risk: str | Unset = UNSET
     monotonicity: str | Unset = UNSET
     monotonicity_level: str | Unset = UNSET
-    monotonicity_confidence: str | Unset = UNSET
+    monotonicity_confidence: float | Unset = UNSET
     intensity_control: str | Unset = UNSET
     clinical_interpretation: str | Unset = UNSET
     clinical_recommendation: str | Unset = UNSET

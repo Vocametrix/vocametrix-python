@@ -21,18 +21,26 @@ T = TypeVar("T", bound="PostWordListGeneratorResponse200")
 class PostWordListGeneratorResponse200:
     """
     Attributes:
+        response (str | Unset): The raw agent reply the word list is parsed from
+        thread_id (str | Unset): Conversation thread ID of the agent run
         words (str | Unset): String containing 20 words separated by semicolons
         hints (str | Unset): String containing 20 corresponding hints separated by semicolons
         word_hint_pairs (list[PostWordListGeneratorResponse200WordHintPairsItem] | Unset): Array of objects with word
             and hint properties
     """
 
+    response: str | Unset = UNSET
+    thread_id: str | Unset = UNSET
     words: str | Unset = UNSET
     hints: str | Unset = UNSET
     word_hint_pairs: list[PostWordListGeneratorResponse200WordHintPairsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        response = self.response
+
+        thread_id = self.thread_id
+
         words = self.words
 
         hints = self.hints
@@ -47,6 +55,10 @@ class PostWordListGeneratorResponse200:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if response is not UNSET:
+            field_dict["response"] = response
+        if thread_id is not UNSET:
+            field_dict["threadId"] = thread_id
         if words is not UNSET:
             field_dict["words"] = words
         if hints is not UNSET:
@@ -63,6 +75,10 @@ class PostWordListGeneratorResponse200:
         )
 
         d = dict(src_dict)
+        response = d.pop("response", UNSET)
+
+        thread_id = d.pop("threadId", UNSET)
+
         words = d.pop("words", UNSET)
 
         hints = d.pop("hints", UNSET)
@@ -79,6 +95,8 @@ class PostWordListGeneratorResponse200:
                 word_hint_pairs.append(word_hint_pairs_item)
 
         post_word_list_generator_response_200 = cls(
+            response=response,
+            thread_id=thread_id,
             words=words,
             hints=hints,
             word_hint_pairs=word_hint_pairs,

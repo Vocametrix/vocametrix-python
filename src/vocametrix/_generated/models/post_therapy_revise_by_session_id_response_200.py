@@ -16,7 +16,7 @@ class PostTherapyReviseBySessionIdResponse200:
     """
     Attributes:
         success (bool | Unset): Always false.
-        error (str | Unset): "Endpoint deprecated".
+        error (str | Unset): "Endpoint deprecated" on the 410. The 400, 403 and 404 answers carry their own error text.
         recommended_endpoint (str | Unset): "POST /api/therapy-approve/:sessionId".
         recommended_payload (str | Unset): { action: "modify", feedback }.
     """

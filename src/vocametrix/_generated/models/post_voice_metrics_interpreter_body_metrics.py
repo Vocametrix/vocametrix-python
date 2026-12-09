@@ -11,7 +11,10 @@ T = TypeVar("T", bound="PostVoiceMetricsInterpreterBodyMetrics")
 
 @_attrs_define
 class PostVoiceMetricsInterpreterBodyMetrics:
-    """REQUIRED. Object of voice metrics — typical keys: jitter, shimmer, hnr, cpps, etc. (validated server-side)."""
+    """REQUIRED. Object of voice metrics. At least one of jitter, shimmer, hnr, cpp is required. Accepted keys: jitter,
+    shimmer, hnr, cpp, projection, stability, spectralMean, alphaRatio, gne, h1h2, f1, f2. Other keys are ignored.
+
+    """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

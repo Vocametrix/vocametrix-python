@@ -8,7 +8,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .. import types
-from ..types import File
+from ..types import UNSET, File, Unset
 
 T = TypeVar("T", bound="PostAssignFileIdBody")
 
@@ -17,12 +17,12 @@ T = TypeVar("T", bound="PostAssignFileIdBody")
 class PostAssignFileIdBody:
     """
     Attributes:
-        audio (File): Audio file for analysis (WAV format preferred) - REQUIRED
-        email (str): Email associated with the user account - REQUIRED
+        audio (File): Audio file for analysis (WAV format preferred, 50 MB maximum) - REQUIRED
+        email (str | Unset): Email associated with the user account - OPTIONAL
     """
 
     audio: File
-    email: str
+    email: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,9 +35,10 @@ class PostAssignFileIdBody:
         field_dict.update(
             {
                 "audio": audio,
-                "email": email,
             }
         )
+        if email is not UNSET:
+            field_dict["email"] = email
 
         return field_dict
 
@@ -46,7 +47,8 @@ class PostAssignFileIdBody:
 
         files.append(("audio", self.audio.to_tuple()))
 
-        files.append(("email", (None, str(self.email).encode(), "text/plain")))
+        if not isinstance(self.email, Unset):
+            files.append(("email", (None, str(self.email).encode(), "text/plain")))
 
         for prop_name, prop in self.additional_properties.items():
             files.append((prop_name, (None, str(prop).encode(), "text/plain")))
@@ -58,7 +60,7 @@ class PostAssignFileIdBody:
         d = dict(src_dict)
         audio = File(payload=BytesIO(d.pop("audio")))
 
-        email = d.pop("email")
+        email = d.pop("email", UNSET)
 
         post_assign_file_id_body = cls(
             audio=audio,

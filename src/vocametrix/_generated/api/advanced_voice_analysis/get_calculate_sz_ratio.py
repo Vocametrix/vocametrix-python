@@ -13,7 +13,7 @@ def _get_kwargs(
     *,
     s_file_id: str,
     z_file_id: str,
-    patient_age: float,
+    patient_age: int,
     gender: str,
     clinical_context: str | Unset = UNSET,
     silence_threshold: float | Unset = UNSET,
@@ -21,8 +21,6 @@ def _get_kwargs(
     min_voiceless_duration: float | Unset = UNSET,
     edge_padding: float | Unset = UNSET,
     max_recording_duration: float | Unset = UNSET,
-    chunk_duration: float | Unset = UNSET,
-    version: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -46,10 +44,6 @@ def _get_kwargs(
     params["edgePadding"] = edge_padding
 
     params["maxRecordingDuration"] = max_recording_duration
-
-    params["chunkDuration"] = chunk_duration
-
-    params["version"] = version
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -108,7 +102,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     s_file_id: str,
     z_file_id: str,
-    patient_age: float,
+    patient_age: int,
     gender: str,
     clinical_context: str | Unset = UNSET,
     silence_threshold: float | Unset = UNSET,
@@ -116,15 +110,14 @@ def sync_detailed(
     min_voiceless_duration: float | Unset = UNSET,
     edge_padding: float | Unset = UNSET,
     max_recording_duration: float | Unset = UNSET,
-    chunk_duration: float | Unset = UNSET,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateSzRatioResponse200]:
-    """Calculate S/Z ratio with age-specific interpretation and quality assessment
+    """Calculate the S/Z ratio from an /s/ and a /z/ recording and compare it with the 1.4 reference. No
+    reliability or risk…
 
     Args:
         s_file_id (str):
         z_file_id (str):
-        patient_age (float):
+        patient_age (int):
         gender (str):
         clinical_context (str | Unset):
         silence_threshold (float | Unset):
@@ -132,8 +125,6 @@ def sync_detailed(
         min_voiceless_duration (float | Unset):
         edge_padding (float | Unset):
         max_recording_duration (float | Unset):
-        chunk_duration (float | Unset):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,8 +145,6 @@ def sync_detailed(
         min_voiceless_duration=min_voiceless_duration,
         edge_padding=edge_padding,
         max_recording_duration=max_recording_duration,
-        chunk_duration=chunk_duration,
-        version=version,
     )
 
     response = client.get_httpx_client().request(
@@ -170,7 +159,7 @@ def sync(
     client: AuthenticatedClient,
     s_file_id: str,
     z_file_id: str,
-    patient_age: float,
+    patient_age: int,
     gender: str,
     clinical_context: str | Unset = UNSET,
     silence_threshold: float | Unset = UNSET,
@@ -178,15 +167,14 @@ def sync(
     min_voiceless_duration: float | Unset = UNSET,
     edge_padding: float | Unset = UNSET,
     max_recording_duration: float | Unset = UNSET,
-    chunk_duration: float | Unset = UNSET,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateSzRatioResponse200 | None:
-    """Calculate S/Z ratio with age-specific interpretation and quality assessment
+    """Calculate the S/Z ratio from an /s/ and a /z/ recording and compare it with the 1.4 reference. No
+    reliability or risk…
 
     Args:
         s_file_id (str):
         z_file_id (str):
-        patient_age (float):
+        patient_age (int):
         gender (str):
         clinical_context (str | Unset):
         silence_threshold (float | Unset):
@@ -194,8 +182,6 @@ def sync(
         min_voiceless_duration (float | Unset):
         edge_padding (float | Unset):
         max_recording_duration (float | Unset):
-        chunk_duration (float | Unset):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,8 +203,6 @@ def sync(
         min_voiceless_duration=min_voiceless_duration,
         edge_padding=edge_padding,
         max_recording_duration=max_recording_duration,
-        chunk_duration=chunk_duration,
-        version=version,
     ).parsed
 
 
@@ -227,7 +211,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     s_file_id: str,
     z_file_id: str,
-    patient_age: float,
+    patient_age: int,
     gender: str,
     clinical_context: str | Unset = UNSET,
     silence_threshold: float | Unset = UNSET,
@@ -235,15 +219,14 @@ async def asyncio_detailed(
     min_voiceless_duration: float | Unset = UNSET,
     edge_padding: float | Unset = UNSET,
     max_recording_duration: float | Unset = UNSET,
-    chunk_duration: float | Unset = UNSET,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateSzRatioResponse200]:
-    """Calculate S/Z ratio with age-specific interpretation and quality assessment
+    """Calculate the S/Z ratio from an /s/ and a /z/ recording and compare it with the 1.4 reference. No
+    reliability or risk…
 
     Args:
         s_file_id (str):
         z_file_id (str):
-        patient_age (float):
+        patient_age (int):
         gender (str):
         clinical_context (str | Unset):
         silence_threshold (float | Unset):
@@ -251,8 +234,6 @@ async def asyncio_detailed(
         min_voiceless_duration (float | Unset):
         edge_padding (float | Unset):
         max_recording_duration (float | Unset):
-        chunk_duration (float | Unset):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -273,8 +254,6 @@ async def asyncio_detailed(
         min_voiceless_duration=min_voiceless_duration,
         edge_padding=edge_padding,
         max_recording_duration=max_recording_duration,
-        chunk_duration=chunk_duration,
-        version=version,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -287,7 +266,7 @@ async def asyncio(
     client: AuthenticatedClient,
     s_file_id: str,
     z_file_id: str,
-    patient_age: float,
+    patient_age: int,
     gender: str,
     clinical_context: str | Unset = UNSET,
     silence_threshold: float | Unset = UNSET,
@@ -295,15 +274,14 @@ async def asyncio(
     min_voiceless_duration: float | Unset = UNSET,
     edge_padding: float | Unset = UNSET,
     max_recording_duration: float | Unset = UNSET,
-    chunk_duration: float | Unset = UNSET,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateSzRatioResponse200 | None:
-    """Calculate S/Z ratio with age-specific interpretation and quality assessment
+    """Calculate the S/Z ratio from an /s/ and a /z/ recording and compare it with the 1.4 reference. No
+    reliability or risk…
 
     Args:
         s_file_id (str):
         z_file_id (str):
-        patient_age (float):
+        patient_age (int):
         gender (str):
         clinical_context (str | Unset):
         silence_threshold (float | Unset):
@@ -311,8 +289,6 @@ async def asyncio(
         min_voiceless_duration (float | Unset):
         edge_padding (float | Unset):
         max_recording_duration (float | Unset):
-        chunk_duration (float | Unset):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -335,7 +311,5 @@ async def asyncio(
             min_voiceless_duration=min_voiceless_duration,
             edge_padding=edge_padding,
             max_recording_duration=max_recording_duration,
-            chunk_duration=chunk_duration,
-            version=version,
         )
     ).parsed

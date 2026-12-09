@@ -17,9 +17,8 @@ class GetJitterShimmerResponse200:
     Attributes:
         recording_quality (str | Unset): Quality assessment: "Good" (-25 to -10 dBFS), "Suboptimal" (-30 to -25 or -10
             to -6 dBFS), "Poor" (<-30 or >-6 dBFS). Example: "Good"
-        recording_quality_warning (str | Unset): Detailed warning message if quality is suboptimal or poor. Empty string
-            if good. Example: "CAUTION: Recording level is low (<-25 dBFS). Consider re-recording with slightly higher
-            volume for more reliable results."
+        recording_quality_warning (str | Unset): Warning level if quality is suboptimal or poor: "CAUTION" or "WARNING"
+            (the full message text is not returned). Empty string if good. Example: "CAUTION"
         mean_intensity_dbfs (float | Unset): Mean recording intensity in dBFS (decibels relative to full scale). Target
             range: -25 to -10 dBFS. Example: -18.3
         rms_amplitude (float | Unset): Root-mean-square amplitude (0-1 scale). Used to calculate dBFS. Example: 0.122
@@ -48,18 +47,20 @@ class GetJitterShimmerResponse200:
             metric. Example: 3.88
         voiceless_percent (float | Unset): Percentage of voiceless (unvoiced) frames. Indicates phonation breaks.
             Example: 5.2
-        number_of_periods (float | Unset): Number of vocal fold vibration periods analyzed. Minimum 20 required, 100+
-            optimal. Example: 245
+        number_of_periods (float | Unset): Number of vocal fold vibration periods analyzed. Below 20, jitter and shimmer
+            come back as "--undefined--"; 100+ optimal. Example: 245
         insufficient_periods (int | Unset): Flag indicating insufficient periods: 1 if <100 periods (reduced
             reliability), 0 if ≥100 periods. Example: 0
-        jitter_severity (str | Unset): Flag against the MDVP reference (not validated for Praat): "Normal" (≤1.04%) or
-            "Elevated" (>1.04%). Example: "Normal"
-        shimmer_severity (str | Unset): Flag against the MDVP reference (not validated for Praat): "Normal" (≤3.81%) or
-            "Elevated" (>3.81%). Example: "Normal"
-        jitter_interpretation (str | Unset): Interpretation text for jitter results. Example: "At or below MDVP
-            reference (1.04 %), not validated for Praat"
-        shimmer_interpretation (str | Unset): Interpretation text for shimmer results. Example: "At or below MDVP
-            reference (3.81 %), not validated for Praat"
+        jitter_severity (str | Unset): Always "Not classified (MDVP reference only)", or "Undefined" when jitter could
+            not be computed. The comparison is in JITTER_INTERPRETATION
+        shimmer_severity (str | Unset): Always "Not classified (MDVP reference only)", or "Undefined" when shimmer could
+            not be computed. The comparison is in SHIMMER_INTERPRETATION
+        jitter_interpretation (str | Unset): Comparison of local jitter with the MDVP reference: "At or below MDVP
+            reference (1.04 %), not validated for Praat", "Above MDVP reference (1.04 %), not validated for Praat" or
+            "Unable to assess jitter"
+        shimmer_interpretation (str | Unset): Comparison of local shimmer with the MDVP reference: "At or below MDVP
+            reference (3.81 %), not validated for Praat", "Above MDVP reference (3.81 %), not validated for Praat" or
+            "Unable to assess shimmer"
     """
 
     recording_quality: str | Unset = UNSET

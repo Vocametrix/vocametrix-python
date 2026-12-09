@@ -11,8 +11,10 @@ T = TypeVar("T", bound="GetGemapsExtractResponse200ChunkInfo")
 
 @_attrs_define
 class GetGemapsExtractResponse200ChunkInfo:
-    """Object describing chunking: `{ total_chunks: number, current_chunk: number, start_time: number, duration: number,
-    is_chunked: boolean }`. For files ≤ 8 s, is_chunked is false and the whole file produces one result.
+    """Object describing chunking. Files up to 8 s: `{ total_chunks: 1, current_chunk: 1, start_time: 0, duration: number,
+    is_chunked: false }`. Files over 8 s: `{ total_chunks: number, chunk_duration_max: 8, is_chunked: true,
+    processing_strategy: "temporal_segmentation" }`; each entry of `chunks` carries its own `chunk_info` `{
+    chunk_number, total_chunks, start_time, duration, is_chunked: true }`.
 
     """
 

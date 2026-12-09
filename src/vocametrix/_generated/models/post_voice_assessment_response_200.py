@@ -45,16 +45,20 @@ class PostVoiceAssessmentResponse200:
         audio (PostVoiceAssessmentResponse200Audio | Unset): object - {vowel, speech}, each {duration_seconds,
             sample_rate: 16000, channels: 1} or null.
         summary (PostVoiceAssessmentResponse200Summary | Unset): object - Key results: avqi, avqi_cpps,
-            jitter_local_percent, shimmer_local_percent, mean_f0_hz, hnr_db, cpp_db, gne, h1_h2_db, abi, the severities
-            (jitter, shimmer, hnr, cpp, breathiness), recording_level_dbfs and recording_quality (Good / Suboptimal / Poor,
-            the held vowel's level; Poor means the voice-quality numbers are unreliable) and abnormal_flags [{measure,
-            severity}]. A key is absent when its measure failed.
+            jitter_local_percent, shimmer_local_percent, mean_f0_hz, hnr_db, cpp_db, gne, h1_h2_db, abi,
+            recording_level_dbfs and recording_quality (Good / Suboptimal / Poor, the held vowel's level; Poor means the
+            voice-quality numbers are unreliable), the text fields jitter_severity, shimmer_severity, hnr_severity and
+            breathiness (always "Not classified...", or "Undefined" for jitter and shimmer when not computable),
+            cpp_severity ("Below reference", "At or above reference" or "Not classified", the comparison with the 14.45 dB
+            sustained /a/ reference of Murton et al. 2020) and abnormal_flags. abnormal_flags is [{measure, severity}] and
+            can only hold {"measure": "cpp", "severity": "Below reference"}; no other measure is flagged. A key is absent
+            when its measure failed.
         details (PostVoiceAssessmentResponse200Details | Unset): object - Raw result of every underlying measure, keyed
             by measure (jitter_shimmer, cpp, gne, hnr, h1_h2, formants, spectral, voice_dynamics, gemaps, pitch, intensity,
             speech_percentage, speech_segments, avqi, abi, pronunciation).
         errors (PostVoiceAssessmentResponse200Errors | Unset): object - Failed measures: {measure: {message, status}}.
         warnings (list[PostVoiceAssessmentResponse200WarningsItem] | Unset): array - Warnings (strings).
-        pipeline_version (str | Unset): Pipeline version, e.g. "voice-assessment@1.0.0".
+        pipeline_version (str | Unset): Pipeline version, currently "voice-assessment@1.1.0".
         processed_at (datetime.datetime | Unset): ISO 8601 timestamp of the analysis.
         processing_time_ms (float | Unset): number - Processing time in milliseconds.
     """

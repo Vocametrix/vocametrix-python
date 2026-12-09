@@ -41,24 +41,35 @@ class GetCalculateFormantStatisticsResponse200:
         f4_range (float | Unset): F4 frequency range in Hz. Example: 512.6
         f2_f1_diff (float | Unset): F2-F1 frequency difference in Hz. Example: 562.4
         f3_f2_diff (float | Unset): F3-F2 frequency difference in Hz. Example: 1608.3
-        f4_f3_diff (float | Unset): F4-F3 frequency difference in Hz. Example: 991.4
         vowel_space_distance (float | Unset): Distance from neutral vowel in Hz. Example: 234.6
         formant_stability_index (float | Unset): Mean coefficient of variation of F1-F3, in %; lower means more stable.
             Example: 5.8
-        articulatory_precision (str | Unset): Clinical precision level. Example: "Good articulatory precision"
-        precision_level (str | Unset): Severity classification. Example: "Normal precision"
-        vowel_quality (str | Unset): Gender-specific assessment. Example: "Normal female vowel production"
-        gender (str | Unset): Gender classification. Example: "Female"
-        voice_pattern (str | Unset): Clinical pattern assessment. Example: "Normal formant pattern"
+        mean_f0 (float | Unset): Mean fundamental frequency in Hz. Example: 195.8
+        gender (str | Unset): Gender label echoed from the request ("Male", "Female" or "Other/Unknown"). Not detected
+            from the voice. Example: "Female"
+        articulatory_precision (str | Unset): Rule on F1-F3 variability: "High precision", "Moderate precision" or "Low
+            precision". Not a diagnosis. Example: "High precision"
+        precision_level (str | Unset): Same rule: "Normal", "Mild impairment" or "Significant impairment". Not a
+            diagnosis. Example: "Normal"
+        vowel_quality (float | Unset): Mean F1 and F2 against the plausibility ranges below: "Good /a/ production for
+            <gender>", "Acceptable /a/ production for <gender>" (within 100 Hz of F1 and 200 Hz of F2 ranges) or "Atypical
+            /a/ production for <gender> (outside expected ranges)". A note is appended when fewer than 3 voiced frames were
+            found
         patient_age (int | Unset): Patient age in years. Example: 35
-        patient_gender (str | Unset): Patient gender classification. Example: "Female"
-        age_group (str | Unset): Age-based grouping. Example: "Young Adult"
-        age_note (str | Unset): Age-related clinical note. Example: "Age within normal vocal range"
-        gender_formant_note (str | Unset): Gender-specific formant note. Example: "Formant frequencies consistent with
-            female anatomy"
-        expected_f1_range (str | Unset): Expected F1 range for demographics. Example: "650-720 Hz"
-        expected_f2_range (str | Unset): Expected F2 range for demographics. Example: "1200-1300 Hz"
-        expected_f3_range (str | Unset): Expected F3 range for demographics. Example: "2800-2900 Hz"
+        patient_gender (str | Unset): Patient gender label echoed from the request. Example: "Female"
+        age_group (str | Unset): Age group, context only: "Child/Adolescent (<18)", "Young adult (18-44)", "Middle-aged
+            (45-64)" or "Elderly (≥65)"
+        speaker_type (str | Unset): Speaker type used for the analysis settings: "male_adult", "female_adult",
+            "other_adult", "male_child", "female_child" or "other_child"
+        speaker_gender (str | Unset): Gender used for the settings: "male", "female" or "other"
+        speaker_age_group (str | Unset): Age group used for the settings: "child" (under 18) or "adult"
+        f1_expected_min (int | Unset): Lower bound of the F1 plausibility range in Hz, set by the speaker type. Example:
+            250
+        f1_expected_max (int | Unset): Upper bound of the F1 plausibility range in Hz. Example: 900
+        f2_expected_min (int | Unset): Lower bound of the F2 plausibility range in Hz. Example: 900
+        f2_expected_max (int | Unset): Upper bound of the F2 plausibility range in Hz. Example: 3000
+        f3_expected_min (int | Unset): Lower bound of the F3 plausibility range in Hz. Example: 1800
+        f3_expected_max (int | Unset): Upper bound of the F3 plausibility range in Hz. Example: 3800
     """
 
     f1_mean: float | Unset = UNSET
@@ -87,22 +98,25 @@ class GetCalculateFormantStatisticsResponse200:
     f4_range: float | Unset = UNSET
     f2_f1_diff: float | Unset = UNSET
     f3_f2_diff: float | Unset = UNSET
-    f4_f3_diff: float | Unset = UNSET
     vowel_space_distance: float | Unset = UNSET
     formant_stability_index: float | Unset = UNSET
+    mean_f0: float | Unset = UNSET
+    gender: str | Unset = UNSET
     articulatory_precision: str | Unset = UNSET
     precision_level: str | Unset = UNSET
-    vowel_quality: str | Unset = UNSET
-    gender: str | Unset = UNSET
-    voice_pattern: str | Unset = UNSET
+    vowel_quality: float | Unset = UNSET
     patient_age: int | Unset = UNSET
     patient_gender: str | Unset = UNSET
     age_group: str | Unset = UNSET
-    age_note: str | Unset = UNSET
-    gender_formant_note: str | Unset = UNSET
-    expected_f1_range: str | Unset = UNSET
-    expected_f2_range: str | Unset = UNSET
-    expected_f3_range: str | Unset = UNSET
+    speaker_type: str | Unset = UNSET
+    speaker_gender: str | Unset = UNSET
+    speaker_age_group: str | Unset = UNSET
+    f1_expected_min: int | Unset = UNSET
+    f1_expected_max: int | Unset = UNSET
+    f2_expected_min: int | Unset = UNSET
+    f2_expected_max: int | Unset = UNSET
+    f3_expected_min: int | Unset = UNSET
+    f3_expected_max: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -158,11 +172,13 @@ class GetCalculateFormantStatisticsResponse200:
 
         f3_f2_diff = self.f3_f2_diff
 
-        f4_f3_diff = self.f4_f3_diff
-
         vowel_space_distance = self.vowel_space_distance
 
         formant_stability_index = self.formant_stability_index
+
+        mean_f0 = self.mean_f0
+
+        gender = self.gender
 
         articulatory_precision = self.articulatory_precision
 
@@ -170,25 +186,29 @@ class GetCalculateFormantStatisticsResponse200:
 
         vowel_quality = self.vowel_quality
 
-        gender = self.gender
-
-        voice_pattern = self.voice_pattern
-
         patient_age = self.patient_age
 
         patient_gender = self.patient_gender
 
         age_group = self.age_group
 
-        age_note = self.age_note
+        speaker_type = self.speaker_type
 
-        gender_formant_note = self.gender_formant_note
+        speaker_gender = self.speaker_gender
 
-        expected_f1_range = self.expected_f1_range
+        speaker_age_group = self.speaker_age_group
 
-        expected_f2_range = self.expected_f2_range
+        f1_expected_min = self.f1_expected_min
 
-        expected_f3_range = self.expected_f3_range
+        f1_expected_max = self.f1_expected_max
+
+        f2_expected_min = self.f2_expected_min
+
+        f2_expected_max = self.f2_expected_max
+
+        f3_expected_min = self.f3_expected_min
+
+        f3_expected_max = self.f3_expected_max
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -245,38 +265,44 @@ class GetCalculateFormantStatisticsResponse200:
             field_dict["F2_F1_DIFF"] = f2_f1_diff
         if f3_f2_diff is not UNSET:
             field_dict["F3_F2_DIFF"] = f3_f2_diff
-        if f4_f3_diff is not UNSET:
-            field_dict["F4_F3_DIFF"] = f4_f3_diff
         if vowel_space_distance is not UNSET:
             field_dict["VOWEL_SPACE_DISTANCE"] = vowel_space_distance
         if formant_stability_index is not UNSET:
             field_dict["FORMANT_STABILITY_INDEX"] = formant_stability_index
+        if mean_f0 is not UNSET:
+            field_dict["MEAN_F0"] = mean_f0
+        if gender is not UNSET:
+            field_dict["GENDER"] = gender
         if articulatory_precision is not UNSET:
             field_dict["ARTICULATORY_PRECISION"] = articulatory_precision
         if precision_level is not UNSET:
             field_dict["PRECISION_LEVEL"] = precision_level
         if vowel_quality is not UNSET:
             field_dict["VOWEL_QUALITY"] = vowel_quality
-        if gender is not UNSET:
-            field_dict["GENDER"] = gender
-        if voice_pattern is not UNSET:
-            field_dict["VOICE_PATTERN"] = voice_pattern
         if patient_age is not UNSET:
             field_dict["PATIENT_AGE"] = patient_age
         if patient_gender is not UNSET:
             field_dict["PATIENT_GENDER"] = patient_gender
         if age_group is not UNSET:
             field_dict["AGE_GROUP"] = age_group
-        if age_note is not UNSET:
-            field_dict["AGE_NOTE"] = age_note
-        if gender_formant_note is not UNSET:
-            field_dict["GENDER_FORMANT_NOTE"] = gender_formant_note
-        if expected_f1_range is not UNSET:
-            field_dict["EXPECTED_F1_RANGE"] = expected_f1_range
-        if expected_f2_range is not UNSET:
-            field_dict["EXPECTED_F2_RANGE"] = expected_f2_range
-        if expected_f3_range is not UNSET:
-            field_dict["EXPECTED_F3_RANGE"] = expected_f3_range
+        if speaker_type is not UNSET:
+            field_dict["SPEAKER_TYPE"] = speaker_type
+        if speaker_gender is not UNSET:
+            field_dict["SPEAKER_GENDER"] = speaker_gender
+        if speaker_age_group is not UNSET:
+            field_dict["SPEAKER_AGE_GROUP"] = speaker_age_group
+        if f1_expected_min is not UNSET:
+            field_dict["F1_EXPECTED_MIN"] = f1_expected_min
+        if f1_expected_max is not UNSET:
+            field_dict["F1_EXPECTED_MAX"] = f1_expected_max
+        if f2_expected_min is not UNSET:
+            field_dict["F2_EXPECTED_MIN"] = f2_expected_min
+        if f2_expected_max is not UNSET:
+            field_dict["F2_EXPECTED_MAX"] = f2_expected_max
+        if f3_expected_min is not UNSET:
+            field_dict["F3_EXPECTED_MIN"] = f3_expected_min
+        if f3_expected_max is not UNSET:
+            field_dict["F3_EXPECTED_MAX"] = f3_expected_max
 
         return field_dict
 
@@ -335,11 +361,13 @@ class GetCalculateFormantStatisticsResponse200:
 
         f3_f2_diff = d.pop("F3_F2_DIFF", UNSET)
 
-        f4_f3_diff = d.pop("F4_F3_DIFF", UNSET)
-
         vowel_space_distance = d.pop("VOWEL_SPACE_DISTANCE", UNSET)
 
         formant_stability_index = d.pop("FORMANT_STABILITY_INDEX", UNSET)
+
+        mean_f0 = d.pop("MEAN_F0", UNSET)
+
+        gender = d.pop("GENDER", UNSET)
 
         articulatory_precision = d.pop("ARTICULATORY_PRECISION", UNSET)
 
@@ -347,25 +375,29 @@ class GetCalculateFormantStatisticsResponse200:
 
         vowel_quality = d.pop("VOWEL_QUALITY", UNSET)
 
-        gender = d.pop("GENDER", UNSET)
-
-        voice_pattern = d.pop("VOICE_PATTERN", UNSET)
-
         patient_age = d.pop("PATIENT_AGE", UNSET)
 
         patient_gender = d.pop("PATIENT_GENDER", UNSET)
 
         age_group = d.pop("AGE_GROUP", UNSET)
 
-        age_note = d.pop("AGE_NOTE", UNSET)
+        speaker_type = d.pop("SPEAKER_TYPE", UNSET)
 
-        gender_formant_note = d.pop("GENDER_FORMANT_NOTE", UNSET)
+        speaker_gender = d.pop("SPEAKER_GENDER", UNSET)
 
-        expected_f1_range = d.pop("EXPECTED_F1_RANGE", UNSET)
+        speaker_age_group = d.pop("SPEAKER_AGE_GROUP", UNSET)
 
-        expected_f2_range = d.pop("EXPECTED_F2_RANGE", UNSET)
+        f1_expected_min = d.pop("F1_EXPECTED_MIN", UNSET)
 
-        expected_f3_range = d.pop("EXPECTED_F3_RANGE", UNSET)
+        f1_expected_max = d.pop("F1_EXPECTED_MAX", UNSET)
+
+        f2_expected_min = d.pop("F2_EXPECTED_MIN", UNSET)
+
+        f2_expected_max = d.pop("F2_EXPECTED_MAX", UNSET)
+
+        f3_expected_min = d.pop("F3_EXPECTED_MIN", UNSET)
+
+        f3_expected_max = d.pop("F3_EXPECTED_MAX", UNSET)
 
         get_calculate_formant_statistics_response_200 = cls(
             f1_mean=f1_mean,
@@ -394,22 +426,25 @@ class GetCalculateFormantStatisticsResponse200:
             f4_range=f4_range,
             f2_f1_diff=f2_f1_diff,
             f3_f2_diff=f3_f2_diff,
-            f4_f3_diff=f4_f3_diff,
             vowel_space_distance=vowel_space_distance,
             formant_stability_index=formant_stability_index,
+            mean_f0=mean_f0,
+            gender=gender,
             articulatory_precision=articulatory_precision,
             precision_level=precision_level,
             vowel_quality=vowel_quality,
-            gender=gender,
-            voice_pattern=voice_pattern,
             patient_age=patient_age,
             patient_gender=patient_gender,
             age_group=age_group,
-            age_note=age_note,
-            gender_formant_note=gender_formant_note,
-            expected_f1_range=expected_f1_range,
-            expected_f2_range=expected_f2_range,
-            expected_f3_range=expected_f3_range,
+            speaker_type=speaker_type,
+            speaker_gender=speaker_gender,
+            speaker_age_group=speaker_age_group,
+            f1_expected_min=f1_expected_min,
+            f1_expected_max=f1_expected_max,
+            f2_expected_min=f2_expected_min,
+            f2_expected_max=f2_expected_max,
+            f3_expected_min=f3_expected_min,
+            f3_expected_max=f3_expected_max,
         )
 
         get_calculate_formant_statistics_response_200.additional_properties = d

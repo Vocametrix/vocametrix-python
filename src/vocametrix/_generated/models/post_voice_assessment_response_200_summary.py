@@ -12,9 +12,13 @@ T = TypeVar("T", bound="PostVoiceAssessmentResponse200Summary")
 @_attrs_define
 class PostVoiceAssessmentResponse200Summary:
     """object - Key results: avqi, avqi_cpps, jitter_local_percent, shimmer_local_percent, mean_f0_hz, hnr_db, cpp_db, gne,
-    h1_h2_db, abi, the severities (jitter, shimmer, hnr, cpp, breathiness), recording_level_dbfs and recording_quality
-    (Good / Suboptimal / Poor, the held vowel's level; Poor means the voice-quality numbers are unreliable) and
-    abnormal_flags [{measure, severity}]. A key is absent when its measure failed.
+    h1_h2_db, abi, recording_level_dbfs and recording_quality (Good / Suboptimal / Poor, the held vowel's level; Poor
+    means the voice-quality numbers are unreliable), the text fields jitter_severity, shimmer_severity, hnr_severity and
+    breathiness (always "Not classified...", or "Undefined" for jitter and shimmer when not computable), cpp_severity
+    ("Below reference", "At or above reference" or "Not classified", the comparison with the 14.45 dB sustained /a/
+    reference of Murton et al. 2020) and abnormal_flags. abnormal_flags is [{measure, severity}] and can only hold
+    {"measure": "cpp", "severity": "Below reference"}; no other measure is flagged. A key is absent when its measure
+    failed.
 
     """
 

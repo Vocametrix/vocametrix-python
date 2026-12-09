@@ -5,7 +5,6 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_calculate_ambitus_gender import GetCalculateAmbitusGender
 from ...models.get_calculate_ambitus_response_200 import GetCalculateAmbitusResponse200
 from ...types import UNSET, File, Response
 
@@ -14,7 +13,7 @@ def _get_kwargs(
     *,
     sv_file_id: File,
     age: int,
-    gender: GetCalculateAmbitusGender,
+    gender: str,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,8 +24,7 @@ def _get_kwargs(
 
     params["age"] = age
 
-    json_gender = gender.value
-    params["gender"] = json_gender
+    params["gender"] = gender
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -85,14 +83,15 @@ def sync_detailed(
     client: AuthenticatedClient,
     sv_file_id: File,
     age: int,
-    gender: GetCalculateAmbitusGender,
+    gender: str,
 ) -> Response[Any | GetCalculateAmbitusResponse200]:
-    """Analyzes voice range profile from sustained vowel glissando recording
+    """Analyzes the vocal range (F0 only) from a sustained vowel glissando recording. Returns 422 with the
+    reason in the bod…
 
     Args:
         sv_file_id (File):
         age (int):
-        gender (GetCalculateAmbitusGender):
+        gender (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,14 +119,15 @@ def sync(
     client: AuthenticatedClient,
     sv_file_id: File,
     age: int,
-    gender: GetCalculateAmbitusGender,
+    gender: str,
 ) -> Any | GetCalculateAmbitusResponse200 | None:
-    """Analyzes voice range profile from sustained vowel glissando recording
+    """Analyzes the vocal range (F0 only) from a sustained vowel glissando recording. Returns 422 with the
+    reason in the bod…
 
     Args:
         sv_file_id (File):
         age (int):
-        gender (GetCalculateAmbitusGender):
+        gender (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,14 +150,15 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     sv_file_id: File,
     age: int,
-    gender: GetCalculateAmbitusGender,
+    gender: str,
 ) -> Response[Any | GetCalculateAmbitusResponse200]:
-    """Analyzes voice range profile from sustained vowel glissando recording
+    """Analyzes the vocal range (F0 only) from a sustained vowel glissando recording. Returns 422 with the
+    reason in the bod…
 
     Args:
         sv_file_id (File):
         age (int):
-        gender (GetCalculateAmbitusGender):
+        gender (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -183,14 +184,15 @@ async def asyncio(
     client: AuthenticatedClient,
     sv_file_id: File,
     age: int,
-    gender: GetCalculateAmbitusGender,
+    gender: str,
 ) -> Any | GetCalculateAmbitusResponse200 | None:
-    """Analyzes voice range profile from sustained vowel glissando recording
+    """Analyzes the vocal range (F0 only) from a sustained vowel glissando recording. Returns 422 with the
+    reason in the bod…
 
     Args:
         sv_file_id (File):
         age (int):
-        gender (GetCalculateAmbitusGender):
+        gender (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

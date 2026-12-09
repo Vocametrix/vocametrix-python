@@ -12,7 +12,7 @@ T = TypeVar("T", bound="PostVoiceMetricsInterpreterResponse200Metadata")
 @_attrs_define
 class PostVoiceMetricsInterpreterResponse200Metadata:
     """Object: { languageCode, age, gender, metricsProcessed, threadId, agentName, processingTimeSeconds, timestamp,
-    genderValidation: {detectedF0, expectedRange, f0Validity, note} | null }.
+    genderValidation }. genderValidation is always null.
 
     """
 

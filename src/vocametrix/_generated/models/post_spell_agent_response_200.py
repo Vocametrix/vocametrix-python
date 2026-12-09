@@ -15,12 +15,16 @@ T = TypeVar("T", bound="PostSpellAgentResponse200")
 class PostSpellAgentResponse200:
     """
     Attributes:
+        success (bool | Unset): Boolean, true when the analysis succeeded
+        target (str | Unset): The target word, echoed from the request
         output (str | Unset): Spelled word in uppercase with any recognized accents
         match (bool | Unset): Boolean indicating whether the spelling matches the target word
         explanation (str | Unset): Detailed explanation in the target language providing educational feedback
         remaining_credits (float | Unset): Number of remaining API credits
     """
 
+    success: bool | Unset = UNSET
+    target: str | Unset = UNSET
     output: str | Unset = UNSET
     match: bool | Unset = UNSET
     explanation: str | Unset = UNSET
@@ -28,6 +32,10 @@ class PostSpellAgentResponse200:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        success = self.success
+
+        target = self.target
+
         output = self.output
 
         match = self.match
@@ -39,6 +47,10 @@ class PostSpellAgentResponse200:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if success is not UNSET:
+            field_dict["success"] = success
+        if target is not UNSET:
+            field_dict["target"] = target
         if output is not UNSET:
             field_dict["output"] = output
         if match is not UNSET:
@@ -53,6 +65,10 @@ class PostSpellAgentResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        success = d.pop("success", UNSET)
+
+        target = d.pop("target", UNSET)
+
         output = d.pop("output", UNSET)
 
         match = d.pop("match", UNSET)
@@ -62,6 +78,8 @@ class PostSpellAgentResponse200:
         remaining_credits = d.pop("remaining_credits", UNSET)
 
         post_spell_agent_response_200 = cls(
+            success=success,
+            target=target,
             output=output,
             match=match,
             explanation=explanation,

@@ -18,8 +18,12 @@ class GetCalculateAbiResponse200:
         abi_score (float | Unset): Acoustic Breathiness Index — composite multi-component score (number).
         cpps (float | Unset): Cepstral Peak Prominence (Smoothed) in dB — harmonic-to-aperiodic structure indicator.
         jitter_percent (float | Unset): Local jitter as a percentage — period perturbation.
-        gne_approximation (str | Unset): Approximate Glottal-to-Noise Excitation ratio.
-        hnr_6khz (str | Unset): Harmonics-to-Noise Ratio computed in the 0–6 kHz band (dB).
+        gne_approximation (str | Unset): Same value as GNE_MAX_4500_HZ, kept for compatibility.
+        hnr_6khz (str | Unset): Same value as HFNO_6000_HZ, kept for compatibility.
+        gne_max_4500_hz (float | Unset): Maximum of Praat's GNE (Michaelis et al. 1997) with bands up to 4500 Hz,
+            bandwidth 1000 Hz, step 80 Hz.
+        hfno_6000_hz (float | Unset): Hfno-6000 Hz: quotient of the mean levels of the 0–6 kHz and 6–10 kHz bands,
+            averaged over 0.1 s windows.
         hnr_dejonckere (str | Unset): HNR computed using De Jonckere's method (dB).
         h1_h2_diff (float | Unset): Difference between the first two harmonic amplitudes (H1 − H2) in dB — voice source
             quality indicator.
@@ -40,6 +44,8 @@ class GetCalculateAbiResponse200:
     jitter_percent: float | Unset = UNSET
     gne_approximation: str | Unset = UNSET
     hnr_6khz: str | Unset = UNSET
+    gne_max_4500_hz: float | Unset = UNSET
+    hfno_6000_hz: float | Unset = UNSET
     hnr_dejonckere: str | Unset = UNSET
     h1_h2_diff: float | Unset = UNSET
     shimmer_db: str | Unset = UNSET
@@ -64,6 +70,10 @@ class GetCalculateAbiResponse200:
         gne_approximation = self.gne_approximation
 
         hnr_6khz = self.hnr_6khz
+
+        gne_max_4500_hz = self.gne_max_4500_hz
+
+        hfno_6000_hz = self.hfno_6000_hz
 
         hnr_dejonckere = self.hnr_dejonckere
 
@@ -102,6 +112,10 @@ class GetCalculateAbiResponse200:
             field_dict["GNE_APPROXIMATION"] = gne_approximation
         if hnr_6khz is not UNSET:
             field_dict["HNR_6KHZ"] = hnr_6khz
+        if gne_max_4500_hz is not UNSET:
+            field_dict["GNE_MAX_4500_HZ"] = gne_max_4500_hz
+        if hfno_6000_hz is not UNSET:
+            field_dict["HFNO_6000_HZ"] = hfno_6000_hz
         if hnr_dejonckere is not UNSET:
             field_dict["HNR_DEJONCKERE"] = hnr_dejonckere
         if h1_h2_diff is not UNSET:
@@ -142,6 +156,10 @@ class GetCalculateAbiResponse200:
 
         hnr_6khz = d.pop("HNR_6KHZ", UNSET)
 
+        gne_max_4500_hz = d.pop("GNE_MAX_4500_HZ", UNSET)
+
+        hfno_6000_hz = d.pop("HFNO_6000_HZ", UNSET)
+
         hnr_dejonckere = d.pop("HNR_DEJONCKERE", UNSET)
 
         h1_h2_diff = d.pop("H1_H2_DIFF", UNSET)
@@ -172,6 +190,8 @@ class GetCalculateAbiResponse200:
             jitter_percent=jitter_percent,
             gne_approximation=gne_approximation,
             hnr_6khz=hnr_6khz,
+            gne_max_4500_hz=gne_max_4500_hz,
+            hfno_6000_hz=hfno_6000_hz,
             hnr_dejonckere=hnr_dejonckere,
             h1_h2_diff=h1_h2_diff,
             shimmer_db=shimmer_db,

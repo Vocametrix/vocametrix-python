@@ -9,7 +9,7 @@ from ...models.get_calculate_formant_statistics_gender import GetCalculateForman
 from ...models.get_calculate_formant_statistics_response_200 import (
     GetCalculateFormantStatisticsResponse200,
 )
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
@@ -17,7 +17,6 @@ def _get_kwargs(
     sv_file_id: str,
     age: int,
     gender: GetCalculateFormantStatisticsGender,
-    version: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -28,8 +27,6 @@ def _get_kwargs(
 
     json_gender = gender.value
     params["gender"] = json_gender
-
-    params["version"] = version
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -89,16 +86,14 @@ def sync_detailed(
     sv_file_id: str,
     age: int,
     gender: GetCalculateFormantStatisticsGender,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateFormantStatisticsResponse200]:
-    """Calculate comprehensive formant statistics with gender-specific validation and clinical
-    interpretation
+    """Calculate comprehensive formant statistics from a sustained vowel, with speaker-specific analysis
+    settings. Returns 4…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateFormantStatisticsGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,7 +107,6 @@ def sync_detailed(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = client.get_httpx_client().request(
@@ -128,16 +122,14 @@ def sync(
     sv_file_id: str,
     age: int,
     gender: GetCalculateFormantStatisticsGender,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateFormantStatisticsResponse200 | None:
-    """Calculate comprehensive formant statistics with gender-specific validation and clinical
-    interpretation
+    """Calculate comprehensive formant statistics from a sustained vowel, with speaker-specific analysis
+    settings. Returns 4…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateFormantStatisticsGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,7 +144,6 @@ def sync(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     ).parsed
 
 
@@ -162,16 +153,14 @@ async def asyncio_detailed(
     sv_file_id: str,
     age: int,
     gender: GetCalculateFormantStatisticsGender,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateFormantStatisticsResponse200]:
-    """Calculate comprehensive formant statistics with gender-specific validation and clinical
-    interpretation
+    """Calculate comprehensive formant statistics from a sustained vowel, with speaker-specific analysis
+    settings. Returns 4…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateFormantStatisticsGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -185,7 +174,6 @@ async def asyncio_detailed(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -199,16 +187,14 @@ async def asyncio(
     sv_file_id: str,
     age: int,
     gender: GetCalculateFormantStatisticsGender,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateFormantStatisticsResponse200 | None:
-    """Calculate comprehensive formant statistics with gender-specific validation and clinical
-    interpretation
+    """Calculate comprehensive formant statistics from a sustained vowel, with speaker-specific analysis
+    settings. Returns 4…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateFormantStatisticsGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,6 +210,5 @@ async def asyncio(
             sv_file_id=sv_file_id,
             age=age,
             gender=gender,
-            version=version,
         )
     ).parsed

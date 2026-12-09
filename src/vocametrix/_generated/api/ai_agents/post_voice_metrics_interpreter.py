@@ -77,8 +77,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostVoiceMetricsInterpreterBody,
 ) -> Response[Any | PostVoiceMetricsInterpreterResponse200]:
-    """Translate raw voice metrics (jitter, shimmer, HNR, CPPS, etc.) into a clinical-language
-    interpretation with severity,…
+    """Describe raw voice metrics (jitter, shimmer, HNR, CPP, etc.) in plain language: a summary and a
+    description of each m…
 
     Args:
         body (PostVoiceMetricsInterpreterBody):
@@ -107,8 +107,8 @@ def sync(
     client: AuthenticatedClient,
     body: PostVoiceMetricsInterpreterBody,
 ) -> Any | PostVoiceMetricsInterpreterResponse200 | None:
-    """Translate raw voice metrics (jitter, shimmer, HNR, CPPS, etc.) into a clinical-language
-    interpretation with severity,…
+    """Describe raw voice metrics (jitter, shimmer, HNR, CPP, etc.) in plain language: a summary and a
+    description of each m…
 
     Args:
         body (PostVoiceMetricsInterpreterBody):
@@ -132,8 +132,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostVoiceMetricsInterpreterBody,
 ) -> Response[Any | PostVoiceMetricsInterpreterResponse200]:
-    """Translate raw voice metrics (jitter, shimmer, HNR, CPPS, etc.) into a clinical-language
-    interpretation with severity,…
+    """Describe raw voice metrics (jitter, shimmer, HNR, CPP, etc.) in plain language: a summary and a
+    description of each m…
 
     Args:
         body (PostVoiceMetricsInterpreterBody):
@@ -160,8 +160,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostVoiceMetricsInterpreterBody,
 ) -> Any | PostVoiceMetricsInterpreterResponse200 | None:
-    """Translate raw voice metrics (jitter, shimmer, HNR, CPPS, etc.) into a clinical-language
-    interpretation with severity,…
+    """Describe raw voice metrics (jitter, shimmer, HNR, CPP, etc.) in plain language: a summary and a
+    description of each m…
 
     Args:
         body (PostVoiceMetricsInterpreterBody):

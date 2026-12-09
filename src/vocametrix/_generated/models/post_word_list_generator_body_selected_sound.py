@@ -11,7 +11,7 @@ T = TypeVar("T", bound="PostWordListGeneratorBodySelectedSound")
 
 @_attrs_define
 class PostWordListGeneratorBodySelectedSound:
-    """Object containing symbol (IPA phoneme) and position (beginning/middle/end/random)"""
+    """REQUIRED. Object containing symbol (IPA phoneme) and position (beginning/middle/end/random)"""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

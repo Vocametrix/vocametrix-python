@@ -9,7 +9,7 @@ from ...models.get_calculate_spectral_advanced_gender import GetCalculateSpectra
 from ...models.get_calculate_spectral_advanced_response_200 import (
     GetCalculateSpectralAdvancedResponse200,
 )
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
@@ -17,7 +17,6 @@ def _get_kwargs(
     sv_file_id: str,
     age: int,
     gender: GetCalculateSpectralAdvancedGender,
-    version: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -28,8 +27,6 @@ def _get_kwargs(
 
     json_gender = gender.value
     params["gender"] = json_gender
-
-    params["version"] = version
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -89,15 +86,14 @@ def sync_detailed(
     sv_file_id: str,
     age: int,
     gender: GetCalculateSpectralAdvancedGender,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateSpectralAdvancedResponse200]:
-    """Calculate advanced spectral measures with age and gender-specific clinical interpretation
+    """Calculate advanced spectral measures from a sustained vowel. Age and gender are context only: no
+    measured value is ad…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateSpectralAdvancedGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,7 +107,6 @@ def sync_detailed(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = client.get_httpx_client().request(
@@ -127,15 +122,14 @@ def sync(
     sv_file_id: str,
     age: int,
     gender: GetCalculateSpectralAdvancedGender,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateSpectralAdvancedResponse200 | None:
-    """Calculate advanced spectral measures with age and gender-specific clinical interpretation
+    """Calculate advanced spectral measures from a sustained vowel. Age and gender are context only: no
+    measured value is ad…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateSpectralAdvancedGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,7 +144,6 @@ def sync(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     ).parsed
 
 
@@ -160,15 +153,14 @@ async def asyncio_detailed(
     sv_file_id: str,
     age: int,
     gender: GetCalculateSpectralAdvancedGender,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateSpectralAdvancedResponse200]:
-    """Calculate advanced spectral measures with age and gender-specific clinical interpretation
+    """Calculate advanced spectral measures from a sustained vowel. Age and gender are context only: no
+    measured value is ad…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateSpectralAdvancedGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -182,7 +174,6 @@ async def asyncio_detailed(
         sv_file_id=sv_file_id,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -196,15 +187,14 @@ async def asyncio(
     sv_file_id: str,
     age: int,
     gender: GetCalculateSpectralAdvancedGender,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateSpectralAdvancedResponse200 | None:
-    """Calculate advanced spectral measures with age and gender-specific clinical interpretation
+    """Calculate advanced spectral measures from a sustained vowel. Age and gender are context only: no
+    measured value is ad…
 
     Args:
         sv_file_id (str):
         age (int):
         gender (GetCalculateSpectralAdvancedGender):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -220,6 +210,5 @@ async def asyncio(
             sv_file_id=sv_file_id,
             age=age,
             gender=gender,
-            version=version,
         )
     ).parsed

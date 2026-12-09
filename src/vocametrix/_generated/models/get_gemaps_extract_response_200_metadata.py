@@ -11,7 +11,10 @@ T = TypeVar("T", bound="GetGemapsExtractResponse200Metadata")
 
 @_attrs_define
 class GetGemapsExtractResponse200Metadata:
-    """Object: `{ file_id: string, processing_duration_seconds: number, analysis_type: "single_chunk" | "chunked" }`."""
+    """Object: `{ file_id: string, processing_duration_seconds: number, analysis_type: "single_chunk" | "chunked" }`.
+    processing_duration_seconds is the duration of the audio, not the computation time.
+
+    """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -12,7 +12,8 @@ T = TypeVar("T", bound="PostVoiceMetricsInterpreterResponse200Interpretation")
 @_attrs_define
 class PostVoiceMetricsInterpreterResponse200Interpretation:
     """Object: { summary, overallAssessment, metrics: [...], additionalNotes: [...], recommendedActions: [{category,
-    recommendation}], riskLevel, nextSteps }.
+    recommendation}], riskLevel, nextSteps }. riskLevel is always "Not assessed". Each entry of metrics has assessment
+    "Descriptive".
 
     """
 

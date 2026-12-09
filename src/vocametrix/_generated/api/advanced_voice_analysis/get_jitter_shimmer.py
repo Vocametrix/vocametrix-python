@@ -75,7 +75,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     sv_file_id: float,
 ) -> Response[Any | GetJitterShimmerResponse200]:
-    """Calculate jitter, shimmer, and recording quality metrics with clinical interpretation
+    """Calculate jitter, shimmer, and recording quality metrics, with a text comparison to the MDVP
+    reference values. Return…
 
     Args:
         sv_file_id (float):
@@ -104,7 +105,8 @@ def sync(
     client: AuthenticatedClient,
     sv_file_id: float,
 ) -> Any | GetJitterShimmerResponse200 | None:
-    """Calculate jitter, shimmer, and recording quality metrics with clinical interpretation
+    """Calculate jitter, shimmer, and recording quality metrics, with a text comparison to the MDVP
+    reference values. Return…
 
     Args:
         sv_file_id (float):
@@ -128,7 +130,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     sv_file_id: float,
 ) -> Response[Any | GetJitterShimmerResponse200]:
-    """Calculate jitter, shimmer, and recording quality metrics with clinical interpretation
+    """Calculate jitter, shimmer, and recording quality metrics, with a text comparison to the MDVP
+    reference values. Return…
 
     Args:
         sv_file_id (float):
@@ -155,7 +158,8 @@ async def asyncio(
     client: AuthenticatedClient,
     sv_file_id: float,
 ) -> Any | GetJitterShimmerResponse200 | None:
-    """Calculate jitter, shimmer, and recording quality metrics with clinical interpretation
+    """Calculate jitter, shimmer, and recording quality metrics, with a text comparison to the MDVP
+    reference values. Return…
 
     Args:
         sv_file_id (float):

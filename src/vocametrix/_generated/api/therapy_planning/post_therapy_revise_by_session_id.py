@@ -82,8 +82,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PostTherapyReviseBySessionIdBody,
 ) -> Response[Any | PostTherapyReviseBySessionIdResponse200]:
-    r"""DEPRECATED. Always returns 410 Gone. Migrate to POST /api/therapy-approve/:sessionId with
-    action=\"modify\" + feedback.…
+    """DEPRECATED. Never performs a revision. Checks run in this order: 400 if feedback is missing or
+    empty, 404 if the sess…
 
     Args:
         session_id (str):
@@ -115,8 +115,8 @@ def sync(
     client: AuthenticatedClient,
     body: PostTherapyReviseBySessionIdBody,
 ) -> Any | PostTherapyReviseBySessionIdResponse200 | None:
-    r"""DEPRECATED. Always returns 410 Gone. Migrate to POST /api/therapy-approve/:sessionId with
-    action=\"modify\" + feedback.…
+    """DEPRECATED. Never performs a revision. Checks run in this order: 400 if feedback is missing or
+    empty, 404 if the sess…
 
     Args:
         session_id (str):
@@ -143,8 +143,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PostTherapyReviseBySessionIdBody,
 ) -> Response[Any | PostTherapyReviseBySessionIdResponse200]:
-    r"""DEPRECATED. Always returns 410 Gone. Migrate to POST /api/therapy-approve/:sessionId with
-    action=\"modify\" + feedback.…
+    """DEPRECATED. Never performs a revision. Checks run in this order: 400 if feedback is missing or
+    empty, 404 if the sess…
 
     Args:
         session_id (str):
@@ -174,8 +174,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PostTherapyReviseBySessionIdBody,
 ) -> Any | PostTherapyReviseBySessionIdResponse200 | None:
-    r"""DEPRECATED. Always returns 410 Gone. Migrate to POST /api/therapy-approve/:sessionId with
-    action=\"modify\" + feedback.…
+    """DEPRECATED. Never performs a revision. Checks run in this order: 400 if feedback is missing or
+    empty, 404 if the sess…
 
     Args:
         session_id (str):

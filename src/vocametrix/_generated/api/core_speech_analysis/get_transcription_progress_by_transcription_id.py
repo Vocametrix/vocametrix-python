@@ -13,11 +13,23 @@ def _get_kwargs(
     transcription_id: str,
     *,
     api_key: str | Unset = UNSET,
+    audio_duration: float | Unset = UNSET,
+    blob_url: str | Unset = UNSET,
+    notify_email: str | Unset = UNSET,
+    file_name: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["apiKey"] = api_key
+
+    params["audioDuration"] = audio_duration
+
+    params["blobUrl"] = blob_url
+
+    params["notifyEmail"] = notify_email
+
+    params["fileName"] = file_name
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -77,13 +89,21 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     api_key: str | Unset = UNSET,
+    audio_duration: float | Unset = UNSET,
+    blob_url: str | Unset = UNSET,
+    notify_email: str | Unset = UNSET,
+    file_name: str | Unset = UNSET,
 ) -> Response[Any | str]:
-    """Server-Sent Events (SSE) stream delivering transcription progress events and the final transcript. A
-    progress event w…
+    """Server-Sent Events (SSE) stream with the progress and the final result of a transcription job. It
+    sends three named e…
 
     Args:
         transcription_id (str):
         api_key (str | Unset):
+        audio_duration (float | Unset):
+        blob_url (str | Unset):
+        notify_email (str | Unset):
+        file_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -96,6 +116,10 @@ def sync_detailed(
     kwargs = _get_kwargs(
         transcription_id=transcription_id,
         api_key=api_key,
+        audio_duration=audio_duration,
+        blob_url=blob_url,
+        notify_email=notify_email,
+        file_name=file_name,
     )
 
     response = client.get_httpx_client().request(
@@ -110,13 +134,21 @@ def sync(
     *,
     client: AuthenticatedClient,
     api_key: str | Unset = UNSET,
+    audio_duration: float | Unset = UNSET,
+    blob_url: str | Unset = UNSET,
+    notify_email: str | Unset = UNSET,
+    file_name: str | Unset = UNSET,
 ) -> Any | str | None:
-    """Server-Sent Events (SSE) stream delivering transcription progress events and the final transcript. A
-    progress event w…
+    """Server-Sent Events (SSE) stream with the progress and the final result of a transcription job. It
+    sends three named e…
 
     Args:
         transcription_id (str):
         api_key (str | Unset):
+        audio_duration (float | Unset):
+        blob_url (str | Unset):
+        notify_email (str | Unset):
+        file_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,6 +162,10 @@ def sync(
         transcription_id=transcription_id,
         client=client,
         api_key=api_key,
+        audio_duration=audio_duration,
+        blob_url=blob_url,
+        notify_email=notify_email,
+        file_name=file_name,
     ).parsed
 
 
@@ -138,13 +174,21 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     api_key: str | Unset = UNSET,
+    audio_duration: float | Unset = UNSET,
+    blob_url: str | Unset = UNSET,
+    notify_email: str | Unset = UNSET,
+    file_name: str | Unset = UNSET,
 ) -> Response[Any | str]:
-    """Server-Sent Events (SSE) stream delivering transcription progress events and the final transcript. A
-    progress event w…
+    """Server-Sent Events (SSE) stream with the progress and the final result of a transcription job. It
+    sends three named e…
 
     Args:
         transcription_id (str):
         api_key (str | Unset):
+        audio_duration (float | Unset):
+        blob_url (str | Unset):
+        notify_email (str | Unset):
+        file_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,6 +201,10 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         transcription_id=transcription_id,
         api_key=api_key,
+        audio_duration=audio_duration,
+        blob_url=blob_url,
+        notify_email=notify_email,
+        file_name=file_name,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -169,13 +217,21 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     api_key: str | Unset = UNSET,
+    audio_duration: float | Unset = UNSET,
+    blob_url: str | Unset = UNSET,
+    notify_email: str | Unset = UNSET,
+    file_name: str | Unset = UNSET,
 ) -> Any | str | None:
-    """Server-Sent Events (SSE) stream delivering transcription progress events and the final transcript. A
-    progress event w…
+    """Server-Sent Events (SSE) stream with the progress and the final result of a transcription job. It
+    sends three named e…
 
     Args:
         transcription_id (str):
         api_key (str | Unset):
+        audio_duration (float | Unset):
+        blob_url (str | Unset):
+        notify_email (str | Unset):
+        file_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -190,5 +246,9 @@ async def asyncio(
             transcription_id=transcription_id,
             client=client,
             api_key=api_key,
+            audio_duration=audio_duration,
+            blob_url=blob_url,
+            notify_email=notify_email,
+            file_name=file_name,
         )
     ).parsed

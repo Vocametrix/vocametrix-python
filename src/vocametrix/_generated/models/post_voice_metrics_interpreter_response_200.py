@@ -28,16 +28,17 @@ class PostVoiceMetricsInterpreterResponse200:
     """
     Attributes:
         success (bool | Unset): Boolean.
-        overall_score (float | Unset): Number 0–100, or -1 if the agent's response could not be parsed.
-        pathology_level (str | Unset): Categorical string describing pathology severity.
-        problematic_metrics (list[PostVoiceMetricsInterpreterResponse200ProblematicMetricsItem] | Unset): Array of
-            metric names flagged as problematic.
+        overall_score (float | Unset): Number 0–100, or -1 if the agent's response could not be parsed. An experimental
+            summary figure without clinical validation.
+        pathology_level (str | Unset): Always "Not assessed". The endpoint does not grade severity.
+        problematic_metrics (list[PostVoiceMetricsInterpreterResponse200ProblematicMetricsItem] | Unset): Always an
+            empty array. The endpoint does not flag metrics.
         interpretation (PostVoiceMetricsInterpreterResponse200Interpretation | Unset): Object: { summary,
             overallAssessment, metrics: [...], additionalNotes: [...], recommendedActions: [{category, recommendation}],
-            riskLevel, nextSteps }.
+            riskLevel, nextSteps }. riskLevel is always "Not assessed". Each entry of metrics has assessment "Descriptive".
         metadata (PostVoiceMetricsInterpreterResponse200Metadata | Unset): Object: { languageCode, age, gender,
-            metricsProcessed, threadId, agentName, processingTimeSeconds, timestamp, genderValidation: {detectedF0,
-            expectedRange, f0Validity, note} | null }.
+            metricsProcessed, threadId, agentName, processingTimeSeconds, timestamp, genderValidation }. genderValidation is
+            always null.
         remaining_credits (float | Unset): Number.
     """
 

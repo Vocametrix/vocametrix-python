@@ -15,14 +15,14 @@ T = TypeVar("T", bound="PostSyntaxCheckerAgentBody")
 class PostSyntaxCheckerAgentBody:
     """
     Attributes:
-        text (str): REQUIRED. Text to analyze (≤ 5000 characters).
-        locale (str): REQUIRED. Language code (validated via validateLanguageCode).
+        text (str): REQUIRED. Text to analyze, a non-empty string of at most 5000 characters (400 otherwise).
+        locale (str | Unset): Optional. Language code, default "en-US". An unsupported value falls back to "en-US".
         thread_id (str | Unset): Optional. Thread ID for multi-turn continuity.
-        email (str | Unset): Optional. Used by the credit-validation flow.
+        email (str | Unset): Optional. Accepted but ignored.
     """
 
     text: str
-    locale: str
+    locale: str | Unset = UNSET
     thread_id: str | Unset = UNSET
     email: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -41,9 +41,10 @@ class PostSyntaxCheckerAgentBody:
         field_dict.update(
             {
                 "text": text,
-                "locale": locale,
             }
         )
+        if locale is not UNSET:
+            field_dict["locale"] = locale
         if thread_id is not UNSET:
             field_dict["threadId"] = thread_id
         if email is not UNSET:
@@ -56,7 +57,7 @@ class PostSyntaxCheckerAgentBody:
         d = dict(src_dict)
         text = d.pop("text")
 
-        locale = d.pop("locale")
+        locale = d.pop("locale", UNSET)
 
         thread_id = d.pop("threadId", UNSET)
 

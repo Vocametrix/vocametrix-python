@@ -6,20 +6,17 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.get_calculate_cpp_response_200 import GetCalculateCppResponse200
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
     *,
     sv_file_id: str,
-    version: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["svFileId"] = sv_file_id
-
-    params["version"] = version
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -77,13 +74,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     sv_file_id: str,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateCppResponse200]:
-    """Calculate CPP and complementary voice measures from sustained vowel recording
+    """Calculate CPP from a sustained vowel recording. The response holds CPP, VOICE_QUALITY and SEVERITY
+    only. Returns 422 …
 
     Args:
         sv_file_id (str):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -95,7 +91,6 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         sv_file_id=sv_file_id,
-        version=version,
     )
 
     response = client.get_httpx_client().request(
@@ -109,13 +104,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     sv_file_id: str,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateCppResponse200 | None:
-    """Calculate CPP and complementary voice measures from sustained vowel recording
+    """Calculate CPP from a sustained vowel recording. The response holds CPP, VOICE_QUALITY and SEVERITY
+    only. Returns 422 …
 
     Args:
         sv_file_id (str):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,7 +122,6 @@ def sync(
     return sync_detailed(
         client=client,
         sv_file_id=sv_file_id,
-        version=version,
     ).parsed
 
 
@@ -136,13 +129,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     sv_file_id: str,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateCppResponse200]:
-    """Calculate CPP and complementary voice measures from sustained vowel recording
+    """Calculate CPP from a sustained vowel recording. The response holds CPP, VOICE_QUALITY and SEVERITY
+    only. Returns 422 …
 
     Args:
         sv_file_id (str):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,7 +146,6 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         sv_file_id=sv_file_id,
-        version=version,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -166,13 +157,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     sv_file_id: str,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateCppResponse200 | None:
-    """Calculate CPP and complementary voice measures from sustained vowel recording
+    """Calculate CPP from a sustained vowel recording. The response holds CPP, VOICE_QUALITY and SEVERITY
+    only. Returns 422 …
 
     Args:
         sv_file_id (str):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,6 +176,5 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             sv_file_id=sv_file_id,
-            version=version,
         )
     ).parsed

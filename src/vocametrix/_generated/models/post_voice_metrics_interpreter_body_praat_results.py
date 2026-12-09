@@ -11,8 +11,8 @@ T = TypeVar("T", bound="PostVoiceMetricsInterpreterBodyPraatResults")
 
 @_attrs_define
 class PostVoiceMetricsInterpreterBodyPraatResults:
-    """Optional. Full Praat output object — when present, the server merges F0 / expected-range fields into the metrics for
-    richer interpretation.
+    """Optional. Praat output object. Only these keys are read and added to the metrics: MEAN_F0, F1_MEAN, F2_MEAN,
+    F3_MEAN, PATIENT_AGE, PATIENT_GENDER, AGE_GROUP. Other keys are ignored.
 
     """
 

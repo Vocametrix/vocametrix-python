@@ -73,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient,
 ) -> Response[Any | GetTherapyStatusBySessionIdResponse200]:
     """Poll the status of a therapy (or stuttering-classification) session. Returns 404 if the session is
-    unknown or has exp…
+    unknown or has bee…
 
     Args:
         session_id (str):
@@ -103,7 +103,7 @@ def sync(
     client: AuthenticatedClient,
 ) -> Any | GetTherapyStatusBySessionIdResponse200 | None:
     """Poll the status of a therapy (or stuttering-classification) session. Returns 404 if the session is
-    unknown or has exp…
+    unknown or has bee…
 
     Args:
         session_id (str):
@@ -128,7 +128,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[Any | GetTherapyStatusBySessionIdResponse200]:
     """Poll the status of a therapy (or stuttering-classification) session. Returns 404 if the session is
-    unknown or has exp…
+    unknown or has bee…
 
     Args:
         session_id (str):
@@ -156,7 +156,7 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> Any | GetTherapyStatusBySessionIdResponse200 | None:
     """Poll the status of a therapy (or stuttering-classification) session. Returns 404 if the session is
-    unknown or has exp…
+    unknown or has bee…
 
     Args:
         session_id (str):

@@ -79,7 +79,8 @@ def sync_detailed(
     sv_file_id: str,
     gender: str,
 ) -> Response[Any | GetCalculateH1H2Response200]:
-    """Calculate formant-corrected H1*-H2* voice source measure
+    """Calculate formant-corrected H1*-H2* voice source measure. Returns 422 with the reason in the body
+    when the recording …
 
     Args:
         sv_file_id (str):
@@ -111,7 +112,8 @@ def sync(
     sv_file_id: str,
     gender: str,
 ) -> Any | GetCalculateH1H2Response200 | None:
-    """Calculate formant-corrected H1*-H2* voice source measure
+    """Calculate formant-corrected H1*-H2* voice source measure. Returns 422 with the reason in the body
+    when the recording …
 
     Args:
         sv_file_id (str):
@@ -138,7 +140,8 @@ async def asyncio_detailed(
     sv_file_id: str,
     gender: str,
 ) -> Response[Any | GetCalculateH1H2Response200]:
-    """Calculate formant-corrected H1*-H2* voice source measure
+    """Calculate formant-corrected H1*-H2* voice source measure. Returns 422 with the reason in the body
+    when the recording …
 
     Args:
         sv_file_id (str):
@@ -168,7 +171,8 @@ async def asyncio(
     sv_file_id: str,
     gender: str,
 ) -> Any | GetCalculateH1H2Response200 | None:
-    """Calculate formant-corrected H1*-H2* voice source measure
+    """Calculate formant-corrected H1*-H2* voice source measure. Returns 422 with the reason in the body
+    when the recording …
 
     Args:
         sv_file_id (str):

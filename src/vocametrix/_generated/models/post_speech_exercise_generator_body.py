@@ -15,9 +15,9 @@ class PostSpeechExerciseGeneratorBody:
     Attributes:
         message (str): REQUIRED. Instructions or context for the exercise generation (e.g., "Generate 5 articulation
             exercises for /r/").
-        age_level (str): Patient age range (e.g., "3-6 years", "7-12 years", "adults")
-        speech_challenge (str): The specific speech challenge to address (e.g., "R sounds", "S sounds")
-        language (str): Target language for exercises (English, French, Spanish)
+        age_level (str): REQUIRED. Patient age range (e.g., "3-6 years", "7-12 years", "adults")
+        speech_challenge (str): REQUIRED. The specific speech challenge to address (e.g., "R sounds", "S sounds")
+        language (str): REQUIRED. Target language for exercises (English, French, Spanish)
     """
 
     message: str

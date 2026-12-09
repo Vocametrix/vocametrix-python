@@ -19,12 +19,13 @@ T = TypeVar("T", bound="PostFrenchToIpaAgentBody")
 
 @_attrs_define
 class PostFrenchToIpaAgentBody:
-    """
+    r"""
     Attributes:
-        phonetic_input (list[PostFrenchToIpaAgentBodyPhoneticInputItem]): REQUIRED. Either a single French word as a
-            string, OR a JSON-stringified array of up to 20 strings. The server detects which by attempting JSON.parse.
+        phonetic_input (list[PostFrenchToIpaAgentBodyPhoneticInputItem]): REQUIRED. Always a string: either a single
+            French word, OR a JSON array of up to 20 strings encoded as a string (e.g., "[\"chat\", \"chien\"]"). The server
+            detects which by attempting JSON.parse. A real JSON array in the request body fails (500).
         thread_id (str | Unset): Optional. Thread ID for multi-turn continuity.
-        email (str | Unset): Optional. Used by the credit-validation flow.
+        email (str | Unset): Optional. Accepted but ignored.
     """
 
     phonetic_input: list[PostFrenchToIpaAgentBodyPhoneticInputItem]

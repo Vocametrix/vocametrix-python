@@ -6,12 +6,12 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="PostClassifyFrenchVowelResponse200AllProbabilities")
+T = TypeVar("T", bound="PostClassifyEstonianVowelResponse200TimingBreakdown")
 
 
 @_attrs_define
-class PostClassifyFrenchVowelResponse200AllProbabilities:
-    """Object of probabilities for all 11 vowels, e.g. `{ "a": 0.009, "e": 0.91, ... }`."""
+class PostClassifyEstonianVowelResponse200TimingBreakdown:
+    """Object `{ model_load, feature_extraction, inference }`, each in seconds."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -25,10 +25,10 @@ class PostClassifyFrenchVowelResponse200AllProbabilities:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        post_classify_french_vowel_response_200_all_probabilities = cls()
+        post_classify_estonian_vowel_response_200_timing_breakdown = cls()
 
-        post_classify_french_vowel_response_200_all_probabilities.additional_properties = d
-        return post_classify_french_vowel_response_200_all_probabilities
+        post_classify_estonian_vowel_response_200_timing_breakdown.additional_properties = d
+        return post_classify_estonian_vowel_response_200_timing_breakdown
 
     @property
     def additional_keys(self) -> list[str]:

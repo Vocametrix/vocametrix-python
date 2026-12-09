@@ -23,13 +23,15 @@ class PostLanguageChatVocabularyResponse200:
     Attributes:
         response (str | Unset): The AI assistant's conversational reply with vocabulary enhancements
         thread_id (str | Unset): Thread ID for continuing the conversation
+        run_status (str | Unset): Run status string (e.g., "completed")
         remaining_credits (float | Unset): Number of API credits remaining in your account
-        configuration (PostLanguageChatVocabularyResponse200Configuration | Unset): Object containing the current
-            language, age level, and topic
+        configuration (PostLanguageChatVocabularyResponse200Configuration | Unset): Object: { language, nativeLanguage,
+            ageLevel, topic, purpose }. purpose is "vocabulary" for this endpoint.
     """
 
     response: str | Unset = UNSET
     thread_id: str | Unset = UNSET
+    run_status: str | Unset = UNSET
     remaining_credits: float | Unset = UNSET
     configuration: PostLanguageChatVocabularyResponse200Configuration | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -38,6 +40,8 @@ class PostLanguageChatVocabularyResponse200:
         response = self.response
 
         thread_id = self.thread_id
+
+        run_status = self.run_status
 
         remaining_credits = self.remaining_credits
 
@@ -52,6 +56,8 @@ class PostLanguageChatVocabularyResponse200:
             field_dict["response"] = response
         if thread_id is not UNSET:
             field_dict["threadId"] = thread_id
+        if run_status is not UNSET:
+            field_dict["runStatus"] = run_status
         if remaining_credits is not UNSET:
             field_dict["remaining_credits"] = remaining_credits
         if configuration is not UNSET:
@@ -70,6 +76,8 @@ class PostLanguageChatVocabularyResponse200:
 
         thread_id = d.pop("threadId", UNSET)
 
+        run_status = d.pop("runStatus", UNSET)
+
         remaining_credits = d.pop("remaining_credits", UNSET)
 
         _configuration = d.pop("configuration", UNSET)
@@ -84,6 +92,7 @@ class PostLanguageChatVocabularyResponse200:
         post_language_chat_vocabulary_response_200 = cls(
             response=response,
             thread_id=thread_id,
+            run_status=run_status,
             remaining_credits=remaining_credits,
             configuration=configuration,
         )

@@ -1,7 +1,6 @@
 """Contains all the data models used in inputs/outputs"""
 
 from .get_calculate_abi_response_200 import GetCalculateAbiResponse200
-from .get_calculate_ambitus_gender import GetCalculateAmbitusGender
 from .get_calculate_ambitus_response_200 import GetCalculateAmbitusResponse200
 from .get_calculate_avqi_response_200 import GetCalculateAvqiResponse200
 from .get_calculate_cpp_response_200 import GetCalculateCppResponse200
@@ -47,6 +46,9 @@ from .post_adaptive_exercise_agent_response_200_metadata import (
 )
 from .post_analyze_phonemes_live_body import PostAnalyzePhonemesLiveBody
 from .post_analyze_phonemes_live_response_200 import PostAnalyzePhonemesLiveResponse200
+from .post_analyze_phonemes_live_response_200_audio_info import (
+    PostAnalyzePhonemesLiveResponse200AudioInfo,
+)
 from .post_analyze_phonemes_live_response_200_phoneme_timings_item import (
     PostAnalyzePhonemesLiveResponse200PhonemeTimingsItem,
 )
@@ -57,25 +59,11 @@ from .post_assign_file_id_body import PostAssignFileIdBody
 from .post_assign_file_id_response_200 import PostAssignFileIdResponse200
 from .post_classify_estonian_vowel_body import PostClassifyEstonianVowelBody
 from .post_classify_estonian_vowel_response_200 import PostClassifyEstonianVowelResponse200
-from .post_classify_french_fricative_body import PostClassifyFrenchFricativeBody
-from .post_classify_french_fricative_response_200 import PostClassifyFrenchFricativeResponse200
-from .post_classify_french_fricative_response_200_all_probabilities import (
-    PostClassifyFrenchFricativeResponse200AllProbabilities,
+from .post_classify_estonian_vowel_response_200_predictions import (
+    PostClassifyEstonianVowelResponse200Predictions,
 )
-from .post_classify_french_liquid_nasal_body import PostClassifyFrenchLiquidNasalBody
-from .post_classify_french_liquid_nasal_response_200 import PostClassifyFrenchLiquidNasalResponse200
-from .post_classify_french_liquid_nasal_response_200_all_probabilities import (
-    PostClassifyFrenchLiquidNasalResponse200AllProbabilities,
-)
-from .post_classify_french_plosive_body import PostClassifyFrenchPlosiveBody
-from .post_classify_french_plosive_response_200 import PostClassifyFrenchPlosiveResponse200
-from .post_classify_french_plosive_response_200_all_probabilities import (
-    PostClassifyFrenchPlosiveResponse200AllProbabilities,
-)
-from .post_classify_french_vowel_body import PostClassifyFrenchVowelBody
-from .post_classify_french_vowel_response_200 import PostClassifyFrenchVowelResponse200
-from .post_classify_french_vowel_response_200_all_probabilities import (
-    PostClassifyFrenchVowelResponse200AllProbabilities,
+from .post_classify_estonian_vowel_response_200_timing_breakdown import (
+    PostClassifyEstonianVowelResponse200TimingBreakdown,
 )
 from .post_classify_stuttering_body import PostClassifyStutteringBody
 from .post_classify_stuttering_response_200 import PostClassifyStutteringResponse200
@@ -216,7 +204,6 @@ from .post_word_list_generator_response_200_word_hint_pairs_item import (
 
 __all__ = (
     "GetCalculateAbiResponse200",
-    "GetCalculateAmbitusGender",
     "GetCalculateAmbitusResponse200",
     "GetCalculateAvqiResponse200",
     "GetCalculateCppResponse200",
@@ -252,24 +239,15 @@ __all__ = (
     "PostAdaptiveExerciseAgentResponse200Metadata",
     "PostAnalyzePhonemesLiveBody",
     "PostAnalyzePhonemesLiveResponse200",
+    "PostAnalyzePhonemesLiveResponse200AudioInfo",
     "PostAnalyzePhonemesLiveResponse200PhonemesItem",
     "PostAnalyzePhonemesLiveResponse200PhonemeTimingsItem",
     "PostAssignFileIdBody",
     "PostAssignFileIdResponse200",
     "PostClassifyEstonianVowelBody",
     "PostClassifyEstonianVowelResponse200",
-    "PostClassifyFrenchFricativeBody",
-    "PostClassifyFrenchFricativeResponse200",
-    "PostClassifyFrenchFricativeResponse200AllProbabilities",
-    "PostClassifyFrenchLiquidNasalBody",
-    "PostClassifyFrenchLiquidNasalResponse200",
-    "PostClassifyFrenchLiquidNasalResponse200AllProbabilities",
-    "PostClassifyFrenchPlosiveBody",
-    "PostClassifyFrenchPlosiveResponse200",
-    "PostClassifyFrenchPlosiveResponse200AllProbabilities",
-    "PostClassifyFrenchVowelBody",
-    "PostClassifyFrenchVowelResponse200",
-    "PostClassifyFrenchVowelResponse200AllProbabilities",
+    "PostClassifyEstonianVowelResponse200Predictions",
+    "PostClassifyEstonianVowelResponse200TimingBreakdown",
     "PostClassifyStutteringBody",
     "PostClassifyStutteringResponse200",
     "PostEstimateFormantsBody",

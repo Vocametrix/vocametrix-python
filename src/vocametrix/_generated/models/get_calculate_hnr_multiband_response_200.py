@@ -15,32 +15,36 @@ T = TypeVar("T", bound="GetCalculateHnrMultibandResponse200")
 class GetCalculateHnrMultibandResponse200:
     """
     Attributes:
-        hnr_full (float | Unset): Full-spectrum HNR (80-8000 Hz) in dB. Example: 15.4
+        hnr_full (float | Unset): Full-spectrum HNR (whole band above the 34 Hz high-pass filter, up to the Nyquist
+            frequency) in dB. Example: 15.4
         hnr_low (float | Unset): Low-frequency HNR (80-500 Hz) in dB. Example: 18.2
         hnr_mid (float | Unset): Mid-frequency HNR (500-1500 Hz) in dB. Example: 16.8
         hnr_high (float | Unset): High-frequency HNR (1500-3500 Hz) in dB. Example: 12.3
         mean_f0 (float | Unset): Mean fundamental frequency in Hz, null if pitch detection fails. Example: 195.4
         f0_std (float | Unset): Standard deviation of F0. Example: 8.5
-        gender (str | Unset): Gender classification result. Example: "Female"
+        gender (str | Unset): Gender label echoed from the request ("Male", "Female" or "Other/Unknown"). Not detected
+            from the voice. Example: "Female"
         noise_ratio_low (float | Unset): Low-frequency noise percentage. Example: 12.5
         noise_ratio_mid (float | Unset): Mid-frequency noise percentage. Example: 18.2
         noise_ratio_high (float | Unset): High-frequency noise percentage. Example: 25.7
         hnr_slope (float | Unset): Spectral tilt across frequency bands. Example: -0.68
-        overall_quality (str | Unset): Not classified, with reference norms. Example: "Not classified (no validated
-            cutoff to our knowledge). Norms for sustained /a/ about 21-24.5 dB (Banh 2009)"
-        severity (str | Unset): No severity classification (no validated cutoff to our knowledge). Example: "Not
-            classified (no validated cutoff to our knowledge)"
-        noise_pattern (str | Unset): Dominant noise pattern classification. Example: "Distributed noise pattern"
-        breathiness (str | Unset): No breathiness classification (no validated cutoff for band HNR, to our knowledge).
-            Example: "Not classified (no validated cutoff for band HNR, to our knowledge)"
+        overall_quality (float | Unset): Always "Not classified. Banh 2009 reported group means of 21.2 to 24.5 dB for
+            sustained /a/ with SpeechClinic"
+        severity (str | Unset): Always "Not classified (published HNR cutoffs are study-specific)"
+        noise_pattern (float | Unset): Band holding more than 50 % of the noise power: "Low-frequency dominant", "Mid-
+            frequency dominant", "High-frequency dominant" or "Distributed noise pattern". No cause is inferred. "Not
+            computed (band HNR undefined)" when a band HNR is undefined
+        breathiness (str | Unset): Always "Not classified (no validated cutoff for band HNR, to our knowledge)"
         patient_age (int | Unset): Patient age used in analysis. Example: 35
-        patient_gender (str | Unset): Patient gender classification. Example: "Female"
-        age_group (str | Unset): Age group classification. Example: "Young adult (18-44)"
+        patient_gender (str | Unset): Patient gender label echoed from the request. Example: "Female"
+        age_group (str | Unset): Age group, context only: "Child/Adolescent (<18)", "Young adult (18-44)", "Middle-aged
+            (45-64)" or "Elderly (≥65)"
         age_note (str | Unset): Age-related note (context only). Example: "Adult voice patterns expected"
-        f0_note (str | Unset): F0 validation note. Example: "F0 within expected range for gender/age"
-        gender_note (str | Unset): Gender-specific note. Example: "F0 consistent with reported gender"
-        expected_f0_min (float | Unset): Expected minimum F0 for age/gender. Example: 165.4
-        expected_f0_max (float | Unset): Expected maximum F0 for age/gender. Example: 294.3
+        f0_note (str | Unset): F0 note: "Measured F0, without a population reference in this analysis", or "F0 detection
+            failed (no reliable pitch found)"
+        gender_note (str | Unset): Always "Reported sex selects analysis settings only"
+        expected_f0_min (str | Unset): Always null: no expected F0 range is applied
+        expected_f0_max (str | Unset): Always null: no expected F0 range is applied
         hnr_adjustment (int | Unset): Always 0 (no age adjustment), kept for API compatibility. Example: 0
         adjusted_hnr_full (float | Unset): Equal to HNR_FULL (no age adjustment), kept for API compatibility. Example:
             15.4
@@ -57,9 +61,9 @@ class GetCalculateHnrMultibandResponse200:
     noise_ratio_mid: float | Unset = UNSET
     noise_ratio_high: float | Unset = UNSET
     hnr_slope: float | Unset = UNSET
-    overall_quality: str | Unset = UNSET
+    overall_quality: float | Unset = UNSET
     severity: str | Unset = UNSET
-    noise_pattern: str | Unset = UNSET
+    noise_pattern: float | Unset = UNSET
     breathiness: str | Unset = UNSET
     patient_age: int | Unset = UNSET
     patient_gender: str | Unset = UNSET
@@ -67,8 +71,8 @@ class GetCalculateHnrMultibandResponse200:
     age_note: str | Unset = UNSET
     f0_note: str | Unset = UNSET
     gender_note: str | Unset = UNSET
-    expected_f0_min: float | Unset = UNSET
-    expected_f0_max: float | Unset = UNSET
+    expected_f0_min: str | Unset = UNSET
+    expected_f0_max: str | Unset = UNSET
     hnr_adjustment: int | Unset = UNSET
     adjusted_hnr_full: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

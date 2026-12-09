@@ -16,13 +16,15 @@ class GetCalculateCppResponse200:
     """
     Attributes:
         cpp (float | Unset): Cepstral Peak Prominence value in dB. Example: 12.45
-        voice_quality (str | Unset): Binary classification against the 14.45 dB cut-off (Murton et al. 2020). Example:
-            "Normal"
-        severity (str | Unset): Text note on the classification. Example: "No dysphonia indicated"
+        voice_quality (float | Unset): Comparison with the sustained /a/ reference of 14.45 dB (Murton et al. 2020), not
+            a diagnosis. "Below the sustained /a/ reference of 14.45 dB (Murton 2020)", "At or above the sustained /a/
+            reference of 14.45 dB (Murton 2020)" or "Not measured"
+        severity (str | Unset): Same comparison in short form, not a severity grade: "Below reference", "At or above
+            reference" or "Not classified"
     """
 
     cpp: float | Unset = UNSET
-    voice_quality: str | Unset = UNSET
+    voice_quality: float | Unset = UNSET
     severity: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -21,11 +21,13 @@ class GetCalculateDsiResponse200:
         minlevel (float | Unset): number - Minimum intensity level in dB SPL. Example: 45.5
         maxf0 (float | Unset): number - Maximum fundamental frequency in Hz. Example: 440.0
         patient_age (float | Unset): number - Patient age (integer). Example: 35
-        patient_gender (str | Unset): string - Human-readable gender label (e.g. "Female")
-        age_group (str | Unset): string - Age group label, informational only (e.g. "Young adult / Middle-aged")
-        presbylaryngis_risk (float | Unset): number - Flag set to 1 when age ≥ 65, informational only: the DSI is not
+        patient_gender (str | Unset): string - Human-readable gender label: "Male", "Female" or "Other/Unknown"
+        age_group (str | Unset): string - Age group label, informational only: "Young adult / Middle-aged (<65)" or
+            "Elderly (≥65)"
+        presbylaryngis_risk (float | Unset): number - 1 when age ≥ 65, otherwise 0. Informational only: the DSI is not
             adjusted for age. Example: 0
-        expected_f0_range (str | Unset): string - Gender-specific expected F0 range. Example: "150-350 Hz"
+        expected_f0_range (float | Unset): string - Informational F0 range for the gender: "80-250 Hz" (male), "150-350
+            Hz" (female) or "Variable" (other). Nothing is validated against it
     """
 
     dsi: float | Unset = UNSET
@@ -37,7 +39,7 @@ class GetCalculateDsiResponse200:
     patient_gender: str | Unset = UNSET
     age_group: str | Unset = UNSET
     presbylaryngis_risk: float | Unset = UNSET
-    expected_f0_range: str | Unset = UNSET
+    expected_f0_range: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

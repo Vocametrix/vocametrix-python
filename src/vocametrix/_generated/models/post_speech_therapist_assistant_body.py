@@ -13,8 +13,10 @@ T = TypeVar("T", bound="PostSpeechTherapistAssistantBody")
 class PostSpeechTherapistAssistantBody:
     """
     Attributes:
-        input_ (str): The user's query or question about speech therapy
-        account_type (str): User role: "slt" (therapist), "patient", or "parent" for role-based responses
+        input_ (str): REQUIRED. The user's query or question about speech therapy. Send the plain question: the server
+            adds the role prefix itself.
+        account_type (str): User role: "slt" (therapist), "patient", "parent" or "visitor" (treated as "slt") for role-
+            based responses
         thread_id (str): Conversation thread ID for maintaining context between messages
     """
 

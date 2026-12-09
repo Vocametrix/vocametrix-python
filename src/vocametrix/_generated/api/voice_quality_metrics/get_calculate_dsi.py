@@ -6,7 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.get_calculate_dsi_response_200 import GetCalculateDsiResponse200
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Response
 
 
 def _get_kwargs(
@@ -17,7 +17,6 @@ def _get_kwargs(
     minimum_intensity: float,
     age: int,
     gender: int,
-    version: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -33,8 +32,6 @@ def _get_kwargs(
     params["age"] = age
 
     params["gender"] = gender
-
-    params["version"] = version
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -97,7 +94,6 @@ def sync_detailed(
     minimum_intensity: float,
     age: int,
     gender: int,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateDsiResponse200]:
     """Calculate DSI from a previously uploaded sustained vowel (SV) recording and required voice-range
     parameters. All para…
@@ -109,7 +105,6 @@ def sync_detailed(
         minimum_intensity (float):
         age (int):
         gender (int):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,7 +121,6 @@ def sync_detailed(
         minimum_intensity=minimum_intensity,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = client.get_httpx_client().request(
@@ -145,7 +139,6 @@ def sync(
     minimum_intensity: float,
     age: int,
     gender: int,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateDsiResponse200 | None:
     """Calculate DSI from a previously uploaded sustained vowel (SV) recording and required voice-range
     parameters. All para…
@@ -157,7 +150,6 @@ def sync(
         minimum_intensity (float):
         age (int):
         gender (int):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,7 +167,6 @@ def sync(
         minimum_intensity=minimum_intensity,
         age=age,
         gender=gender,
-        version=version,
     ).parsed
 
 
@@ -188,7 +179,6 @@ async def asyncio_detailed(
     minimum_intensity: float,
     age: int,
     gender: int,
-    version: str | Unset = UNSET,
 ) -> Response[Any | GetCalculateDsiResponse200]:
     """Calculate DSI from a previously uploaded sustained vowel (SV) recording and required voice-range
     parameters. All para…
@@ -200,7 +190,6 @@ async def asyncio_detailed(
         minimum_intensity (float):
         age (int):
         gender (int):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,7 +206,6 @@ async def asyncio_detailed(
         minimum_intensity=minimum_intensity,
         age=age,
         gender=gender,
-        version=version,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -234,7 +222,6 @@ async def asyncio(
     minimum_intensity: float,
     age: int,
     gender: int,
-    version: str | Unset = UNSET,
 ) -> Any | GetCalculateDsiResponse200 | None:
     """Calculate DSI from a previously uploaded sustained vowel (SV) recording and required voice-range
     parameters. All para…
@@ -246,7 +233,6 @@ async def asyncio(
         minimum_intensity (float):
         age (int):
         gender (int):
-        version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -265,6 +251,5 @@ async def asyncio(
             minimum_intensity=minimum_intensity,
             age=age,
             gender=gender,
-            version=version,
         )
     ).parsed

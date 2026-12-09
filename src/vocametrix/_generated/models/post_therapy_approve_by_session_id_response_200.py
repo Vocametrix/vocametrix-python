@@ -18,15 +18,17 @@ class PostTherapyApproveBySessionIdResponse200:
     """
     Attributes:
         success (bool | Unset): Boolean.
-        therapy_session_id (str | Unset): Echo of the session ID.
-        action (str | Unset): Echo of the action.
-        feedback (str | Unset): Echo of the feedback (or null).
+        therapy_session_id (str | Unset): The session ID. On approve it is the ID you sent; on reject and modify it is
+            the full session ID.
+        action (str | Unset): "approved", "rejected" or "modify" (the value is not always the one you sent).
+        feedback (str | Unset): Echo of the feedback. Without feedback, approve returns "Plan approved by clinician."
+            and reject returns "Plan rejected by clinician (no reason provided).".
         delivery_status (str | Unset): On approve: "approved_pending_delivery". On reject: "rejected".
         status (str | Unset): On modify: "processing" — the workflow re-runs and the client must poll again.
         status_message (str | Unset): Human-readable description.
         status_url (str | Unset): (modify only) URL to poll the new run.
         result_url (str | Unset): (modify only) URL to fetch the new result.
-        timestamp (datetime.datetime | Unset): ISO 8601.
+        timestamp (datetime.datetime | Unset): ISO 8601. Only on approve and reject.
         message (str | Unset): Human-readable confirmation.
     """
 

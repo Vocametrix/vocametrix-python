@@ -29,6 +29,8 @@ class PostPronunciationAssessmentWithPitchResponse200:
             /api/pronunciation-assessment (scores on NBest[0], then Words[] with Word, Offset, Duration, AccuracyScore,
             ErrorType, and under 30 s Syllables[] and Phonemes[]). Each word also carries a `Pitch` array of F0 samples (Hz)
             measured over the word's timespan via parselmouth.
+        processing_time_ms (str | Unset): Server-side processing time of the request in milliseconds (added to the
+            assessment fields).
     """
 
     recognition_status: str | Unset = UNSET
@@ -36,6 +38,7 @@ class PostPronunciationAssessmentWithPitchResponse200:
     duration: str | Unset = UNSET
     display_text: str | Unset = UNSET
     n_best: list[PostPronunciationAssessmentWithPitchResponse200NBestItem] | Unset = UNSET
+    processing_time_ms: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,6 +57,8 @@ class PostPronunciationAssessmentWithPitchResponse200:
                 n_best_item = n_best_item_data.to_dict()
                 n_best.append(n_best_item)
 
+        processing_time_ms = self.processing_time_ms
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -67,6 +72,8 @@ class PostPronunciationAssessmentWithPitchResponse200:
             field_dict["DisplayText"] = display_text
         if n_best is not UNSET:
             field_dict["NBest"] = n_best
+        if processing_time_ms is not UNSET:
+            field_dict["processing_time_ms"] = processing_time_ms
 
         return field_dict
 
@@ -96,12 +103,15 @@ class PostPronunciationAssessmentWithPitchResponse200:
 
                 n_best.append(n_best_item)
 
+        processing_time_ms = d.pop("processing_time_ms", UNSET)
+
         post_pronunciation_assessment_with_pitch_response_200 = cls(
             recognition_status=recognition_status,
             offset=offset,
             duration=duration,
             display_text=display_text,
             n_best=n_best,
+            processing_time_ms=processing_time_ms,
         )
 
         post_pronunciation_assessment_with_pitch_response_200.additional_properties = d
