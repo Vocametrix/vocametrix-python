@@ -284,13 +284,21 @@ class PhonemeNamespace:
         audio: AudioInput,
         language: str = "fr-FR",
         email: Optional[str] = None,
+        model: Optional[str] = None,
     ) -> PhonemeResult:
-        """Phoneme detection; language is "fr-FR" or "et-EE"."""
+        """Phoneme detection; language is "fr-FR" or "et-EE".
+
+        model (French only): "logatome-adultes-champion" is recommended for logatomes
+        and isolated syllables; leave it None for the baseline model (continuous speech).
+        """
         effective_email = email if email is not None else self._default_email
         file_id = upload_assign_file_id(self._c, self._base, audio, effective_email)
+        body = {"fileId": file_id, "language": language}
+        if model is not None:
+            body["model"] = model
         resp = request_with_retry(
             self._c, "POST", f"{self._base}/api/analyze-phonemes-live",
-            json={"fileId": file_id, "language": language},
+            json=body,
         )
         return resp.json()
 

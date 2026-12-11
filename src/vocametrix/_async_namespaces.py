@@ -205,12 +205,17 @@ class AsyncPhonemeNamespace:
         self._base = base_url
         self._default_email = default_email
 
-    async def detect(self, audio: AudioInput, language: str = "fr-FR", email: Optional[str] = None) -> PhonemeResult:
+    async def detect(
+        self, audio: AudioInput, language: str = "fr-FR", email: Optional[str] = None, model: Optional[str] = None,
+    ) -> PhonemeResult:
         effective_email = email if email is not None else self._default_email
         file_id = await upload_assign_file_id_async(self._c, self._base, audio, effective_email)
+        body = {"fileId": file_id, "language": language}
+        if model is not None:
+            body["model"] = model
         resp = await request_with_retry_async(
             self._c, "POST", f"{self._base}/api/analyze-phonemes-live",
-            json={"fileId": file_id, "language": language},
+            json=body,
         )
         return resp.json()
 

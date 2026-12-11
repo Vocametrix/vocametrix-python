@@ -147,6 +147,14 @@ def test_phonemes_call_analyze_phonemes_live(client, wav):
 
 
 @respx.mock
+def test_phonemes_pass_the_model_alias(client, wav):
+    mock_file_ids("f1")
+    route = respx.post(f"{BASE}/api/analyze-phonemes-live").mock(return_value=OK)
+    client.phoneme.detect(wav, model="logatome-adultes-champion")
+    assert body_of(route) == {"fileId": "f1", "language": "fr-FR", "model": "logatome-adultes-champion"}
+
+
+@respx.mock
 def test_tts_sends_language_and_voice(client):
     route = respx.post(f"{BASE}/api/text-to-speech").mock(return_value=OK)
     client.tts.synthesize("Bonjour", locale="fr-FR", voice_name="fr-FR-DeniseNeural")
